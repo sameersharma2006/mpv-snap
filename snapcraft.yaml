@@ -8,6 +8,14 @@ architectures:
   - build-on: amd64
     build-for: amd64
 
+slots:
+  mpv:
+    interface: dbus
+    bus: session
+    name: io.mpv.Mpv
+  mpris:
+    name: mpv 
+
 apps:
   mpv:
     command: usr/bin/mpv
@@ -18,6 +26,8 @@ apps:
       - audio-playback
       - home
       - network
+      - netowrk-status
+      - network-bind
       - removable-media
       - optical-drive
     slots:
@@ -62,29 +72,52 @@ parts:
       - cmake
       - ubuntu-make
     build-packages:
-      - libavfilter-dev
-      - libass-dev
-      - libpulse-dev
-      - libdrm-dev
-      - libwayland-dev
-      - wayland-protocols
-      - libxkbcommon-dev
-      - libegl1-mesa-dev
-      - libva-dev
-      - liblua5.2-dev
-      - libcdio++-dev
-      - libcdio-dev
-      - libcdio-paranoia-dev
-      - libdvdnav-dev
-      - libmujs-dev
-      - libsdl2-dev
       - libarchive-dev
-      - build-essential
+      - libasound2-dev
+      - libass-dev
+      - libavcodec-dev
+      - libavdevice-dev 
+      - libavfilter-dev
+      - libavformat-dev 
+      - libavutil-dev 
+      - libbluray-dev
+      - libcaca-dev
+      - libcdio-paranoia-dev
+      - libdrm-dev
+      - libdvdnav-dev
+      - libegl-dev
+      - libffmpeg-nvenc-dev
+      - libgbm-dev
+      - libgl-dev
+      - libjack-dev
       - libjpeg-dev
+      - liblcms2-dev
+      - liblua5.2-dev
+      - libmujs-dev
+      - libpipewire-0.3-dev
+      - libplacebo-dev
+      - libpulse-dev
       - librubberband-dev
-    stage-packages:
-      - libva-wayland2
-      - liblua5.2-0
+      - libsdl2-dev
+      - libsixel-dev
+      - libspirv-cross-c-shared-dev
+      - libswscale-dev
+      - libuchardet-dev
+      - libva-dev
+      - libvdpau-dev
+      - libvulkan-dev
+      - libwayland-dev
+      - libx11-dev
+      - libxinerama-dev
+      - libxkbcommon-dev
+      - libxpresent-dev
+      - libxrandr-dev
+      - libxss-dev 
+      - libxv-dev 
+      - libzimg-dev
+      - python3-docutils
+      - spirv-cross
+      - wayland-protocols 
     
   ffmpeg:
     # WORKAROUND:
