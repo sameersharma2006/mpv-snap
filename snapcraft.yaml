@@ -1,7 +1,7 @@
 name: mpv
 base: core22
 #base: core24
-#build-base: devel will be needed for newer buiulds of mpv
+#build-base: devel will be needed for newer builds of mpv
 adopt-info: mpv
 grade: stable
 confinement: strict
