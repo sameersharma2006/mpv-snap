@@ -1,5 +1,6 @@
 name: mpv
 base: core22
+build-base: devel
 adopt-info: mpv
 grade: stable
 confinement: strict
@@ -118,6 +119,7 @@ parts:
       - python3-docutils
       - spirv-cross
       - wayland-protocols 
+      - libshaderc-dev
     
   ffmpeg:
     # WORKAROUND:
