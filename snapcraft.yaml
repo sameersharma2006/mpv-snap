@@ -1,6 +1,7 @@
 name: mpv
-base: core24
-build-base: devel
+base: core22
+#base: core24
+#build-base: devel will be needed for newer buiulds of mpv
 adopt-info: mpv
 grade: stable
 confinement: strict
@@ -37,7 +38,7 @@ apps:
 parts:
   mpv:
     source: https://github.com/mpv-player/mpv.git
-    source-tag: v0.35.1
+    source-tag: v0.34.1
     after: [ffmpeg]
     parse-info: [usr/share/metainfo/mpv.metainfo.xml]
     plugin: meson
