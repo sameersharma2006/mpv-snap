@@ -120,7 +120,7 @@ parts:
       - python3-docutils
       - spirv-cross
       - wayland-protocols 
-      - libshaderc-dev
+    
     
   ffmpeg:
     # WORKAROUND:
