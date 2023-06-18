@@ -43,83 +43,72 @@ parts:
     parse-info: [usr/share/metainfo/mpv.metainfo.xml]
     plugin: meson
     meson-parameters:
-      - -Dlibmpv=true
-      - -Dmanpage-build=disabled
-      - -Dalsa=disabled
-      - -Dcdda=enabled
-      - -Ddvbin=enabled
-      - -Ddvdnav=enabled
-      - -Dlibarchive=enabled
-      - -Dsdl2=enabled
-      - -Dshaderc=disabled
-      - -Dvulkan=enabled
       - -Dprefix=/usr
       - -Dbuildtype=release
       - -Dbuild-date=false
       - -Dlua=enabled
       - -Dpulse=enabled
       - -Ddrm=enabled
-      - -Degl=enabled 
-      - -Degl-wayland=enabled
+      - -Degl=enabled -Degl-wayland=enabled
       - -Dwayland=enabled
-      - -Dvaapi-wayland=enabled 
-      - -Dvaapi-drm=enabled 
-      - -Dvaapi-x11=enabled 
-      - -Dvaapi-x-egl=enabled
+      - -Dvaapi-wayland=enabled -Dvaapi-drm=disabled -Dvaapi-x11=disabled -Dvaapi-x-egl=disabled
       - -Dx11=enabled
     override-pull: |
       craftctl default
-      craftctl set version=$(git describe --tags --abbrev=0 | cut -c 2-)
-    build-snaps:
-      - cmake
-      - ubuntu-make
+      sed '1224s/MPMIN(ver, 4)/MPMIN(ver, 3)/' -i video/out/wayland_common.c
     build-packages:
-      - libarchive-dev
-      - libasound2-dev
-      - libass-dev
-      - libavcodec-dev
-      - libavdevice-dev 
+      - pkg-config
       - libavfilter-dev
-      - libavformat-dev 
-      - libavutil-dev 
-      - libbluray-dev
-      - libcaca-dev
-      - libcdio-paranoia-dev
-      - libdrm-dev
-      - libdvdnav-dev
-      - libegl-dev
-      - libffmpeg-nvenc-dev
-      - libgbm-dev
-      - libgl-dev
-      - libjack-dev
-      - libjpeg-dev
-      - liblcms2-dev
-      - liblua5.2-dev
-      - libmujs-dev
-      - libpipewire-0.3-dev
-      - libplacebo-dev
+      - libass-dev
       - libpulse-dev
-      - librubberband-dev
-      - libsdl2-dev
-      - libsixel-dev
-      - libspirv-cross-c-shared-dev
-      - libswscale-dev
-      - libuchardet-dev
-      - libva-dev
-      - libvdpau-dev
-      - libvulkan-dev
+      - libdrm-dev
       - libwayland-dev
-      - libx11-dev
-      - libxinerama-dev
+      - wayland-protocols
       - libxkbcommon-dev
-      - libxpresent-dev
-      - libxrandr-dev
-      - libxss-dev 
-      - libxv-dev 
-      - libzimg-dev
-      - python3-docutils
-      - spirv-cross
-      - wayland-protocols 
+      - libegl1-mesa-dev
+      - libva-dev
+      - liblua5.2-dev
+    stage-packages:
+      - libavfilter7
+      - libva-wayland2
+      - liblua5.2-0
+    prime:
+      - -etc
+      - -usr/bin/fc-*
+      - -usr/bin/update-mime-database
+      - -**/gdk-pixbuf-2.0
+      - -**/liblua*-c++*
+      - -**/vdpau
+      - -usr/share
+      - -**/libX*
+      - -**/libasound.so.2*
+      - -**/libcairo*
+      - -**/libdatrie.so.1*
+      - -**/libdrm.so.2*
+      - -**/libfontconfig.so.1*
+      - -**/libfreetype.so.6*
+      - -**/libfribidi.so.0*
+      - -**/libgdk*
+      - -**/libgomp.so.1*
+      - -**/libgraphite2.so.*
+      - -**/libharfbuzz.so.0
+      - -**/libicu*
+      - -**/libjbig.so.0
+      - -**/libjpeg.so.8*
+      - -**/libogg.so.0*
+      - -**/libopenjp2.so.*
+      - -**/libpango*
+      - -**/libpixman-1.so.0
+      - -**/libpng16.so.16*
+      - -**/librsvg-2.so.2*
+      - -**/libthai.so.0*
+      - -**/libtiff.so.5*
+      - -**/libva.so.2*
+      - -**/libvorbis*
+      - -**/libwayland-client.so.0*
+      - -**/libwebp.so.6*
+      - -**/libxcb*
+      - -**/libxml2.so.2*
     
   #shaderc:
     #plugin: cmake
