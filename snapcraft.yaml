@@ -38,7 +38,7 @@ apps:
 parts:
   mpv:
     source: https://github.com/mpv-player/mpv.git
-    source-tag: v0.34.1
+    source-tag: v0.35.1
     after: [ffmpeg]
     parse-info: [usr/share/metainfo/mpv.metainfo.xml]
     plugin: meson
@@ -51,7 +51,7 @@ parts:
       - -Ddvdnav=enabled
       - -Dlibarchive=enabled
       - -Dsdl2=enabled
-      - -Dshaderc=enabled
+      - -Dshaderc=disabled
       - -Dvulkan=enabled
       - -Dprefix=/usr
       - -Dbuildtype=release
@@ -121,6 +121,16 @@ parts:
       - spirv-cross
       - wayland-protocols 
     
+  #shaderc:
+    #plugin: cmake
+    #source: https://github.com/google/shaderc.git
+    #source-tag:
+    #cmake-parameters:
+      #- -DSHADERC_SKIP_COPYRIGHT_CHECK=ON
+      #- -DSHADERC_SKIP_EXAMPLES=ON
+      #- -DSHADERC_SKIP_TESTS=ON
+      #- -DSPIRV_SKIP_EXECUTABLES=ON
+      #- -DENABLE_GLSLANG_BINARIES=OFF   
     
   ffmpeg:
     # WORKAROUND:
