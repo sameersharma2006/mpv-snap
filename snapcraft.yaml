@@ -36,10 +36,26 @@ apps:
       - mpris
 
 parts:
+  libplacebo:
+    source: https://code.videolan.org/videolan/libplacebo.git
+    source-tag: v5.264.1
+    after: [ffmpeg]
+    plugin: meson
+    meson-parameters:
+      - -Dprefix=/usr
+      - -Dshaderc=disabled
+    build-packages:
+      - spirv-tools
+      - glslang-dev
+      - liblcms2-dev
+      - python3-mako
+      - libvulkan-dev      
+      - libepoxy-dev
+      
   mpv:
     source: https://github.com/mpv-player/mpv.git
     source-tag: v0.35.1
-    after: [ffmpeg]
+    after: [libplacebo]
     parse-info: [usr/share/metainfo/mpv.metainfo.xml]
     plugin: meson
     meson-parameters:
@@ -66,7 +82,8 @@ parts:
       - -Djpeg=enabled
       - -Dlibbluray=enabled
       - -Dcdda=enabled
-      
+    build-snaps:
+      - cmake  
     build-packages:
       - libarchive-dev
       - libasound2-dev 
@@ -85,7 +102,6 @@ parts:
       - liblua5.2-dev
       - libmujs-dev
       - libpipewire-0.3-dev
-      - libplacebo-dev
       - libpulse-dev
       - librubberband-dev
       - libsdl2-dev
@@ -96,8 +112,6 @@ parts:
       - libva-dev
       - libvdpau-dev
       - libvulkan-dev
-      #- libwayland-dev
-      #- libx11-dev
       - libxinerama-dev
       - libxkbcommon-dev
       - libxpresent-dev
@@ -105,10 +119,14 @@ parts:
       - libxss-dev 
       - libxv-dev 
       - libzimg-dev
-      #- python3-docutils
       - spirv-cross
+      - libsdl2-dev
+      - libopenal-dev
+      #- libwayland-dev
+      #- libx11-dev
+      #- python3-docutils
       #- wayland-protocols 
-      
+      #- libplacebo-dev
     prime:
       - -**/gdk-pixbuf-2.0
       - -**/liblua*-c++*
@@ -144,6 +162,7 @@ parts:
       - -**/libxml2.so.2*
     
   #shaderc:
+    #Will include this some other good Day !
     #plugin: cmake
     #source: https://github.com/google/shaderc.git
     #source-tag:
