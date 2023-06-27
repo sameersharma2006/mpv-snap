@@ -73,7 +73,6 @@ parts:
       - -Dvdpau=enabled
       - -Dvdpau-gl-x11=enabled
       - -Dpipewire=enabled
-      - -Dsdl2-video=enabled
       - -Dvaapi-drm=enabled
       - -Dvaapi-wayland=enabled
       - -Dvaapi-x11=enabled
@@ -122,6 +121,8 @@ parts:
       - spirv-cross
       - libsdl2-dev
       - libopenal-dev
+      - libsdl2-2.0-0
+      - liblua5.4-dev
       #- libwayland-dev
       #- libx11-dev
       #- python3-docutils
