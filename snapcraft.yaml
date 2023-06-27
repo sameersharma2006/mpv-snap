@@ -49,37 +49,70 @@ parts:
       - -Dlua=enabled
       - -Dpulse=enabled
       - -Ddrm=enabled
-      - -Degl=enabled -Degl-wayland=enabled
+      - -Degl=enabled 
+      - -Degl-wayland=enabled
+      - -Degl-x11=enabled
       - -Dwayland=enabled
-      - -Dvaapi-wayland=enabled -Dvaapi-drm=disabled -Dvaapi-x11=disabled -Dvaapi-x-egl=disabled
       - -Dx11=enabled
-    override-pull: |
-      craftctl default
-      sed '1224s/MPMIN(ver, 4)/MPMIN(ver, 3)/' -i video/out/wayland_common.c
+      - -Dvdpau=enabled
+      - -Dvdpau-gl-x11=enabled
+      - -Dpipewire=enabled
+      - -Dsdl2-video=enabled
+      - -Dvaapi-drm=enabled
+      - -Dvaapi-wayland=enabled
+      - -Dvaapi-x11=enabled
+      - -Dvaapi-x-egl=enabled
+      - -Dvulkan=enabled
+      - -Djpeg=enabled
+      - -Dlibbluray=enabled
+      - -Dcdda=enabled
+      
     build-packages:
-      - pkg-config
-      - libavfilter-dev
-      - libass-dev
-      - libpulse-dev
+      - libarchive-dev
+      - libasound2-dev 
+      - libbluray-dev
+      - libcaca-dev
+      - libcdio-paranoia-dev
       - libdrm-dev
-      - libwayland-dev
-      - wayland-protocols
-      - libxkbcommon-dev
-      - libegl1-mesa-dev
-      - libva-dev
+      - libdvdnav-dev
+      - libegl-dev
+      - libffmpeg-nvenc-dev
+      - libgbm-dev
+      - libgl-dev
+      - libjack-dev
+      - libjpeg-dev
+      - liblcms2-dev
       - liblua5.2-dev
-    stage-packages:
-      - libavfilter7
-      - libva-wayland2
-      - liblua5.2-0
+      - libmujs-dev
+      - libpipewire-0.3-dev
+      - libplacebo-dev
+      - libpulse-dev
+      - librubberband-dev
+      - libsdl2-dev
+      - libsixel-dev
+      - libspirv-cross-c-shared-dev
+      - libswscale-dev
+      - libuchardet-dev
+      - libva-dev
+      - libvdpau-dev
+      - libvulkan-dev
+      #- libwayland-dev
+      #- libx11-dev
+      - libxinerama-dev
+      - libxkbcommon-dev
+      - libxpresent-dev
+      - libxrandr-dev
+      - libxss-dev 
+      - libxv-dev 
+      - libzimg-dev
+      #- python3-docutils
+      - spirv-cross
+      #- wayland-protocols 
+      
     prime:
-      - -etc
-      - -usr/bin/fc-*
-      - -usr/bin/update-mime-database
       - -**/gdk-pixbuf-2.0
       - -**/liblua*-c++*
       - -**/vdpau
-      - -usr/share
       - -**/libX*
       - -**/libasound.so.2*
       - -**/libcairo*
@@ -93,8 +126,8 @@ parts:
       - -**/libgraphite2.so.*
       - -**/libharfbuzz.so.0
       - -**/libicu*
-      - -**/libjbig.so.0
-      - -**/libjpeg.so.8*
+      - -**/libjbig.so*
+      - -**/libjpeg.so*
       - -**/libogg.so.0*
       - -**/libopenjp2.so.*
       - -**/libpango*
@@ -130,6 +163,7 @@ parts:
     autotools-configure-parameters:
       # WORKAROUND: Install to /usr instead of /usr/local because it's not in search paths
       - --prefix=/usr
+      - --libdir=/usr/lib/$CRAFT_ARCH_TRIPLET
       - --disable-debug
       - --disable-doc
       - --disable-static
