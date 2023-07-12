@@ -1,15 +1,12 @@
 name: mpv
 base: core22
-#base: core24
-#build-base: devel will be needed for newer builds of mpv
 adopt-info: mpv
 grade: stable
 confinement: strict
 compression: lzo
 architectures:
   - build-on: amd64
-    build-for: amd64
-
+  
 slots:
   mpv:
     interface: dbus
@@ -32,6 +29,8 @@ apps:
       - network-bind
       - removable-media
       - optical-drive
+      - unity7
+      - screen-inhibit-control
     slots:
       - mpris
 
@@ -81,6 +80,7 @@ parts:
       - -Djpeg=enabled
       - -Dlibbluray=enabled
       - -Dcdda=enabled
+      - -Dshaderc=disabled
     build-snaps:
       - cmake  
     build-packages:
@@ -123,71 +123,18 @@ parts:
       - libopenal-dev
       - libsdl2-2.0-0
       - liblua5.4-dev
-      #- libwayland-dev
-      #- libx11-dev
-      #- python3-docutils
-      #- wayland-protocols 
-      #- libplacebo-dev
-    prime:
-      - -**/gdk-pixbuf-2.0
-      - -**/liblua*-c++*
-      - -**/vdpau
-      - -**/libX*
-      - -**/libasound.so.2*
-      - -**/libcairo*
-      - -**/libdatrie.so.1*
-      - -**/libdrm.so.2*
-      - -**/libfontconfig.so.1*
-      - -**/libfreetype.so.6*
-      - -**/libfribidi.so.0*
-      - -**/libgdk*
-      - -**/libgomp.so.1*
-      - -**/libgraphite2.so.*
-      - -**/libharfbuzz.so.0
-      - -**/libicu*
-      - -**/libjbig.so*
-      - -**/libjpeg.so*
-      - -**/libogg.so.0*
-      - -**/libopenjp2.so.*
-      - -**/libpango*
-      - -**/libpixman-1.so.0
-      - -**/libpng16.so.16*
-      - -**/librsvg-2.so.2*
-      - -**/libthai.so.0*
-      - -**/libtiff.so.5*
-      - -**/libva.so.2*
-      - -**/libvorbis*
-      - -**/libwayland-client.so.0*
-      - -**/libwebp.so.6*
-      - -**/libxcb*
-      - -**/libxml2.so.2*
     
-  #shaderc:
-    #Will include this some other good Day !
-    #plugin: cmake
-    #source: https://github.com/google/shaderc.git
-    #source-tag:
-    #cmake-parameters:
-      #- -DSHADERC_SKIP_COPYRIGHT_CHECK=ON
-      #- -DSHADERC_SKIP_EXAMPLES=ON
-      #- -DSHADERC_SKIP_TESTS=ON
-      #- -DSPIRV_SKIP_EXECUTABLES=ON
-      #- -DENABLE_GLSLANG_BINARIES=OFF   
     
   ffmpeg:
-    # WORKAROUND:
-    # Build from source because the ffmpeg package installs libraries as dependencies
-    # that conflict with the Gnome extension
     plugin: autotools
     source: https://ffmpeg.org/releases/ffmpeg-6.0.tar.xz
+    source-checksum: sha256/57be87c22d9b49c112b6d24bc67d42508660e6b718b3db89c44e47e289137082
     autotools-configure-parameters:
-      # WORKAROUND: Install to /usr instead of /usr/local because it's not in search paths
       - --prefix=/usr
       - --libdir=/usr/lib/$CRAFT_ARCH_TRIPLET
       - --disable-debug
       - --disable-doc
       - --disable-static
-      - --enable-avcodec
       - --enable-gpl
       - --enable-shared
       - --disable-ffplay
@@ -195,32 +142,26 @@ parts:
       - --enable-gnutls
       - --enable-libmp3lame
       - --enable-libvorbis
-      - --enable-avformat  
-      - --enable-libaom
-      - --enable-swresample
-      - --enable-libfdk-aac
-      - --enable-nonfree
-      - --enable-libass
-      - --enable-libbluray
     build-packages:
       - nasm
       - libgnutls28-dev
-      - libfdk-aac-dev
       - libmp3lame-dev
-      - libavformat-dev
       - libvorbis-dev
-      - libavcodec-dev
-      - libaom-dev
-      - libswresample-dev
-      - libass-dev
-      - libbluray-dev
     stage-packages:
       - libmp3lame0
-      - libaom3
-      - libfdk-aac2
-      - libass9
-      - libbluray2
-      - libudfread0
-    stage:
-      - -usr/include
-
+   
+  cleanup:
+    after:  
+      - gatimaan
+    plugin: nil
+    build-snaps: 
+      - gnome-42-2204
+      - core22
+      - gtk-common-themes
+    override-prime: |
+      set -eux
+      for snap in "gnome-42-2204" "core22" "gtk-common-themes"; do
+      cd "/snap/$snap/current" && find . -type f,l -exec rm -f "$CRAFT_PRIME/{}" \;
+      done  
+       
+         
