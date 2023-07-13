@@ -49,11 +49,21 @@ parts:
       - python3-mako
       - libvulkan-dev      
       - libepoxy-dev
-      
+  
+  libass:
+    source: https://github.com/libass/libass/releases/download/0.17.1/libass-0.17.1.tar.xz
+    after: [ffmpeg]
+    plugin: autotools
+    autotools-configure-parameters:
+      - --prefix=/usr 
+      - --disable-static 
+      - --disable-fontconfig
+      - --disable-require-system-font-provider
+     
   mpv:
     source: https://github.com/mpv-player/mpv.git
     source-tag: v0.35.1
-    after: [ffmpeg]
+    after: [libass]
     parse-info: [usr/share/metainfo/mpv.metainfo.xml]
     plugin: meson
     meson-parameters:
