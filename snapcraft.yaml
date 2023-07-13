@@ -38,7 +38,6 @@ parts:
   libplacebo:
     source: https://code.videolan.org/videolan/libplacebo.git
     source-tag: v5.264.1
-    after: [ffmpeg]
     plugin: meson
     meson-parameters:
       - -Dprefix=/usr
@@ -54,7 +53,7 @@ parts:
   mpv:
     source: https://github.com/mpv-player/mpv.git
     source-tag: v0.35.1
-    after: [libplacebo]
+    after: [ffmpeg]
     parse-info: [usr/share/metainfo/mpv.metainfo.xml]
     plugin: meson
     meson-parameters:
@@ -129,6 +128,7 @@ parts:
     plugin: autotools
     source: https://ffmpeg.org/releases/ffmpeg-6.0.tar.xz
     source-checksum: sha256/57be87c22d9b49c112b6d24bc67d42508660e6b718b3db89c44e47e289137082
+    after: [libplacebo]
     autotools-configure-parameters:
       - --prefix=/usr
       - --libdir=/usr/lib/$CRAFT_ARCH_TRIPLET
@@ -152,7 +152,7 @@ parts:
    
   cleanup:
     after:  
-      - gatimaan
+      - mpv
     plugin: nil
     build-snaps: 
       - gnome-42-2204
