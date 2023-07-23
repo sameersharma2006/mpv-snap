@@ -92,6 +92,9 @@ parts:
     after: [libass]
     parse-info: [usr/share/metainfo/mpv.metainfo.xml]
     plugin: meson
+    override-pull: |
+      craftctl default
+      craftctl set version=$(git describe --tags --abbrev=0 | cut -c 2-)
     meson-parameters:
       - -Dprefix=/usr
       - -Dbuildtype=release
