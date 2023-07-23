@@ -25,7 +25,7 @@ apps:
       - audio-playback
       - home
       - network
-      - netowrk-status
+      - network-status
       - network-bind
       - removable-media
       - optical-drive
@@ -122,13 +122,11 @@ parts:
       - liblcms2-dev
       - liblua5.2-dev
       - libmujs-dev
-      - libpipewire-0.3-dev
       - libpulse-dev
       - librubberband-dev
       - libsdl2-dev
       - libsixel-dev
       - libspirv-cross-c-shared-dev
-      #- libswscale-dev
       - libuchardet-dev
       - libva-dev
       - libvdpau-dev
@@ -144,10 +142,20 @@ parts:
       - libopenal-dev
       - libsdl2-2.0-0
       - liblua5.4-dev
+  
+  fatloss:
+    after:  
+      - mpv
+    plugin: nil
+    override-prime: |
+      craftctl default
+      rm -rf usr/share/doc
+      rm -rf usr/share/ffmpeg/examples
+      rm -rf usr/include
    
   cleanup:
     after:  
-      - mpv
+      - fatloss
     plugin: nil
     build-snaps: 
       - gnome-42-2204
