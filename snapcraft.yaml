@@ -143,9 +143,52 @@ parts:
       - libsdl2-2.0-0
       - liblua5.4-dev
   
+  deps:
+    plugin: nil
+    after: [mpv]
+    stage-packages:
+      - libxpresent1
+      - libxss1
+      - libbluray2
+      - libxv1
+      - liblua5.2-0
+      - libmujs1
+      - librubberband2
+      - libsixel1
+      - libsndio7.0
+      - libuchardet0
+      - libudfread0
+      - libvdpau1
+      - libvulkan1
+      - libzimg2
+    prime:
+      - -usr/lib/*/libatk-1.0.so*
+      - -usr/lib/*/libcairo-gobject.so*
+      - -usr/lib/*/libcairo.so*
+      - -usr/lib/*/libgdk-3.so*
+      - -usr/lib/*/libgdk_pixbuf-2.0.so*
+      - -usr/lib/*/libgtk-3.so*
+      - -usr/lib/*/libharfbuzz.so*
+      - -usr/lib/*/libpango-1.0.so*
+      - -usr/lib/*/libpangocairo-1.0.so*
+      - -usr/lib/*/libpangoft2-1.0.so*
+      - -usr/lib/*/libpixman-1.so*
+      - -usr/lib/*/libwayland-client.so*
+      - -usr/lib/*/libwayland-cursor.so*
+      - -usr/lib/*/libwayland-egl.so* 
+      - -usr/lib/*/libswscale.so*
+      - -usr/lib/*/libavfilter.so*
+      - -usr/lib/*/libavformat.so*
+      - -usr/lib/*/libavcodec.so*
+      - -usr/lib/*/libavutil.so*
+      - -usr/lib/*/libswresample.so* 
+      - -usr/lib/*/libva-drm.so*
+      - -usr/lib/*/libva-x11.so* 
+      - -usr/lib/*/libass.so* 
+    
   fatloss:
     after:  
-      - mpv
+      - deps
     plugin: nil
     override-prime: |
       craftctl default
