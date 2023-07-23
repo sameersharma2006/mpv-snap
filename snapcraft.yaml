@@ -49,7 +49,33 @@ parts:
       - python3-mako
       - libvulkan-dev      
       - libepoxy-dev
-  
+   
+  ffmpeg:
+    plugin: autotools
+    source: https://ffmpeg.org/releases/ffmpeg-6.0.tar.xz
+    source-checksum: sha256/57be87c22d9b49c112b6d24bc67d42508660e6b718b3db89c44e47e289137082
+    after: [libplacebo]
+    autotools-configure-parameters:
+      - --prefix=/usr
+      - --libdir=/usr/lib/$CRAFT_ARCH_TRIPLET
+      - --disable-debug
+      - --disable-doc
+      - --disable-static
+      - --enable-gpl
+      - --enable-shared
+      - --disable-ffplay
+      - --disable-devices
+      - --enable-gnutls
+      - --enable-libmp3lame
+      - --enable-libvorbis
+    build-packages:
+      - nasm
+      - libgnutls28-dev
+      - libmp3lame-dev
+      - libvorbis-dev
+    stage-packages:
+      - libmp3lame0
+   
   libass:
     source: https://github.com/libass/libass/releases/download/0.17.1/libass-0.17.1.tar.xz
     after: [ffmpeg]
@@ -69,26 +95,10 @@ parts:
     meson-parameters:
       - -Dprefix=/usr
       - -Dbuildtype=release
-      - -Dbuild-date=false
-      - -Dlua=enabled
-      - -Dpulse=enabled
-      - -Ddrm=enabled
-      - -Degl=enabled 
-      - -Degl-wayland=enabled
-      - -Degl-x11=enabled
+      - -Dbuild-date=false 
+      - -Ddrm=enabled 
       - -Dwayland=enabled
       - -Dx11=enabled
-      - -Dvdpau=enabled
-      - -Dvdpau-gl-x11=enabled
-      - -Dpipewire=enabled
-      - -Dvaapi-drm=enabled
-      - -Dvaapi-wayland=enabled
-      - -Dvaapi-x11=enabled
-      - -Dvaapi-x-egl=enabled
-      - -Dvulkan=enabled
-      - -Djpeg=enabled
-      - -Dlibbluray=enabled
-      - -Dcdda=enabled
       - -Dshaderc=disabled
     build-snaps:
       - cmake  
@@ -115,7 +125,7 @@ parts:
       - libsdl2-dev
       - libsixel-dev
       - libspirv-cross-c-shared-dev
-      - libswscale-dev
+      #- libswscale-dev
       - libuchardet-dev
       - libva-dev
       - libvdpau-dev
@@ -128,37 +138,9 @@ parts:
       - libxv-dev 
       - libzimg-dev
       - spirv-cross
-      - libsdl2-dev
       - libopenal-dev
       - libsdl2-2.0-0
       - liblua5.4-dev
-    
-    
-  ffmpeg:
-    plugin: autotools
-    source: https://ffmpeg.org/releases/ffmpeg-6.0.tar.xz
-    source-checksum: sha256/57be87c22d9b49c112b6d24bc67d42508660e6b718b3db89c44e47e289137082
-    after: [libplacebo]
-    autotools-configure-parameters:
-      - --prefix=/usr
-      - --libdir=/usr/lib/$CRAFT_ARCH_TRIPLET
-      - --disable-debug
-      - --disable-doc
-      - --disable-static
-      - --enable-gpl
-      - --enable-shared
-      - --disable-ffplay
-      - --disable-devices
-      - --enable-gnutls
-      - --enable-libmp3lame
-      - --enable-libvorbis
-    build-packages:
-      - nasm
-      - libgnutls28-dev
-      - libmp3lame-dev
-      - libvorbis-dev
-    stage-packages:
-      - libmp3lame0
    
   cleanup:
     after:  
