@@ -83,15 +83,13 @@ parts:
     autotools-configure-parameters:
       - --prefix=/usr 
       - --disable-static 
-      #- --disable-fontconfig
-      #- --disable-require-system-font-provider
     build-packages:
       - libfontconfig-dev
       - libfreetype-dev  
      
   mpv:
     source: https://github.com/mpv-player/mpv.git
-    source-tag: v0.35.1
+    source-tag: v0.36.0
     after: [libass]
     parse-info: [usr/share/metainfo/mpv.metainfo.xml]
     plugin: meson
@@ -100,8 +98,7 @@ parts:
       craftctl set version=$(git describe --tags --abbrev=0 | cut -c 2-)
     meson-parameters:
       - -Dprefix=/usr
-      - -Dbuildtype=release
-      - -Dbuild-date=false 
+      - -Dbuildtype=release 
       - -Ddrm=enabled 
       - -Dwayland=enabled
       - -Dx11=enabled
@@ -144,11 +141,39 @@ parts:
       - spirv-cross
       - libopenal-dev
       - libsdl2-2.0-0
-      - liblua5.4-dev
+      
+  yt-dlp:
+    # Missing optional dependencies atomicparsley,phantomjs and rtmpdump
+    plugin: python
+    after: [mpv]
+    source: https://github.com/yt-dlp/yt-dlp/releases/download/2023.07.06/yt-dlp.tar.gz
+    source-checksum: sha256/6d2115b84b6c11867f92cf4c23705b536bfa0ba9d538b1885f52da6756f8c980
+    python-packages:
+      - pyxattr==0.7.2
+    build-environment:
+      # WORKAROUND: The python plugin is broken with gnome extension
+      - PATH: ${CRAFT_PART_INSTALL}/bin:${PATH}
+      - PYTHONPATH: ""
+    override-pull: |
+      craftctl default
+      sed -i 's/^certifi\b/#\0/' requirements.txt
+    stage:
+      # WORKAROUND: Skip venv from python plugin
+      - -bin/activate
+      - -bin/activate.csh
+      - -bin/activate.fish
+      - -bin/Activate.ps1
+      - -bin/python
+      - -bin/python3
+      - -bin/python3.10
+      - -bin/pip
+      - -bin/pip3
+      - -bin/pip3.10
+      - -pyvenv.cfg
   
   deps:
     plugin: nil
-    after: [mpv]
+    after: [yt-dlp]
     stage-packages:
       - libxpresent1
       - libxss1
@@ -201,6 +226,12 @@ parts:
       rm -rf usr/share/man
       rm -rf usr/share/ffmpeg/examples
       rm -rf usr/include
+      rm -rf lib/python3.10/site-packages/setuptools
+      rm -rf lib/python3.10/site-packages/setuptools-59.6.0.dist-info
+      rm -rf lib/python3.10/site-packages/pip
+      rm -rf lib/python3.10/site-packages/pip-22.0.2.dist-info
+      rm -rf share/doc
+      rm -rf share/man
    
   cleanup:
     after:  
