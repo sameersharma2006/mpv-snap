@@ -109,3 +109,6 @@ option('videotoolbox-gl', type: 'feature', value: 'auto', description: 'Videotoo
 option('html-build', type: 'feature', value: 'disabled', description: 'html manual generation')
 option('manpage-build', type: 'feature', value: 'auto', description: 'manpage generation')
 option('pdf-build', type: 'feature', value: 'disabled', description: 'pdf manual generation')
+
+
+### Options To Configure MPV Builds.
