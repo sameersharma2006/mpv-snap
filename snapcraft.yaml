@@ -103,7 +103,7 @@ parts:
       craftctl default
       craftctl set version=$(git describe --tags --abbrev=0 | cut -c 2-)
       #Patch to enable hwdec by default, for more info see --> https://bugs.launchpad.net/mpv-snap/+bug/2029301
-      patch -p1 -i ../../local/src/patches/mpv-hwdec-enable.patch 
+      patch -p1 -i ../../local/patches/mpv-hwdec-enable.patch 
     meson-parameters:
       - -Dprefix=/usr
       - -Dbuildtype=release 
