@@ -6,7 +6,7 @@ confinement: strict
 compression: lzo
 architectures:
   - build-on: amd64
-  - build-on: arm64
+  #- build-on: arm64
 
 environment:
   # WORKAROUND: Add python modules in Snap to search path (Need changes)
@@ -102,8 +102,6 @@ parts:
     override-pull: |
       craftctl default
       craftctl set version=$(git describe --tags --abbrev=0 | cut -c 2-)
-      #Patch to enable hwdec by default, for more info see --> https://bugs.launchpad.net/mpv-snap/+bug/2029301
-      patch -p1 -i ../../local/patches/mpv-hwdec-enable.patch 
     meson-parameters:
       - -Dprefix=/usr
       - -Dbuildtype=release 
