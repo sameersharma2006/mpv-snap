@@ -251,6 +251,10 @@ parts:
       rm -rf usr/share/X11
       rm -rf usr/share/ffmpeg/examples
       rm -rf usr/include
+      rm -rf lib/python3.10/site-packages/setuptools*
+      rm -rf lib/python3.10/site-packages/pip*
+      rm -rf share/man
+      rm -rf share/doc
   
   graphics-core22:
     after: [fatloss]
