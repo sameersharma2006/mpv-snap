@@ -8,7 +8,6 @@ architectures:
   - build-on: amd64
 
 environment:
-  # WORKAROUND: Add python modules in Snap to search path (Need changes)
   PYTHONPATH: ${SNAP}/lib/python3.10/site-packages:${SNAP}/usr/lib/python3/dist-packages
 
 layout:
@@ -188,22 +187,19 @@ parts:
       - libsdl2-2.0-0
       
   yt-dlp:
-    # Missing optional dependencies atomicparsley,phantomjs and rtmpdump
     plugin: python
     after: [mpv]
     source: https://github.com/yt-dlp/yt-dlp/releases/download/2023.07.06/yt-dlp.tar.gz
     source-checksum: sha256/6d2115b84b6c11867f92cf4c23705b536bfa0ba9d538b1885f52da6756f8c980
     python-packages:
-      - pyxattr==0.7.2
+      - pyxattr==0.8.1
     build-environment:
-      # WORKAROUND: The python plugin is broken with gnome extension
       - PATH: ${CRAFT_PART_INSTALL}/bin:${PATH}
       - PYTHONPATH: ""
     override-pull: |
       craftctl default
       sed -i 's/^certifi\b/#\0/' requirements.txt
     stage:
-      # WORKAROUND: Skip venv from python plugin
       - -bin/activate
       - -bin/activate.csh
       - -bin/activate.fish
@@ -213,8 +209,10 @@ parts:
       - -bin/python3.10
       - -bin/pip
       - -bin/pip3
-      - -bin/pip3.10
+      - -bin/pip3.11
       - -pyvenv.cfg
+      - -lib/python3.10/site-packages/setuptools*
+      - -lib/python3.10/site-packages/pip*
   
   deps:
     plugin: nil
@@ -235,54 +233,21 @@ parts:
       - libnuma1
       - libx264-163
       - libx265-199
+    stage:
+      - usr/lib
     prime:
-      - -usr/lib/*/libatk-1.0.so*
-      - -usr/lib/*/libcairo-gobject.so*
-      - -usr/lib/*/libcairo.so*
-      - -usr/lib/*/libgdk-3.so*
-      - -usr/lib/*/libgdk_pixbuf-2.0.so*
-      - -usr/lib/*/libgtk-3.so*
-      - -usr/lib/*/libharfbuzz.so*
-      - -usr/lib/*/libpango-1.0.so*
-      - -usr/lib/*/libpangocairo-1.0.so*
-      - -usr/lib/*/libpangoft2-1.0.so*
-      - -usr/lib/*/libpixman-1.so*
-      - -usr/lib/*/libwayland-client.so*
-      - -usr/lib/*/libwayland-cursor.so*
-      - -usr/lib/*/libwayland-egl.so* 
-      - -usr/lib/*/libswscale.so*
       - -usr/lib/*/libavfilter.so*
       - -usr/lib/*/libavformat.so*
       - -usr/lib/*/libavcodec.so*
       - -usr/lib/*/libavutil.so*
       - -usr/lib/*/libswresample.so* 
-      - -usr/lib/*/libva-drm.so*
-      - -usr/lib/*/libva-x11.so* 
-      - -usr/lib/*/libass.so* 
-      - -usr/lib/*/liblua5.2-c++.so*
-      - -usr/lib/*/libdav1d.so*
-      - -usr/lib/*/libdav1d*
- 
-  fatloss:
-    after: [deps]
-    plugin: nil
-    override-prime: |
-      craftctl default
-      rm -rf usr/share/doc
-      rm -rf usr/share/fonts
-      rm -rf usr/share/man
-      rm -rf usr/share/xml
-      rm -rf usr/share/alsa
-      rm -rf usr/share/X11
-      rm -rf usr/share/ffmpeg/examples
-      rm -rf usr/include
-      rm -rf lib/python3.10/site-packages/setuptools*
-      rm -rf lib/python3.10/site-packages/pip*
-      rm -rf share/man
-      rm -rf share/doc
-  
+      - -usr/lib/*/libva*
+      - -usr/lib/libass* 
+      - -usr/lib/*/liblua*
+      - -usr/lib/*/libdav1d* 
+      
   graphics-core22:
-    after: [fatloss]
+    after: [deps]
     source: https://github.com/MirServer/graphics-core22.git
     plugin: dump
     override-prime: |
@@ -302,7 +267,7 @@ parts:
     override-prime: |
       set -eux
       for snap in "gnome-42-2204" "core22" "gtk-common-themes"; do
-      cd "/snap/$snap/current" && find . -type f,l -exec rm -f "$CRAFT_PRIME/{}" \;
+          cd "/snap/$snap/current" && find . -type f,l -exec rm -f "$CRAFT_PRIME/{}" \;
       done  
        
          
