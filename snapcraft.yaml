@@ -243,7 +243,6 @@ parts:
       - -usr/lib/*/libswresample.so* 
       - -usr/lib/*/libva*
       - -usr/lib/libass* 
-      - -usr/lib/*/liblua*
       - -usr/lib/*/libdav1d* 
       
   graphics-core22:
