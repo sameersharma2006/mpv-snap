@@ -244,6 +244,7 @@ parts:
       - -usr/lib/*/libva*
       - -usr/lib/libass* 
       - -usr/lib/*/libdav1d* 
+      - -usr/lib/*/liblua5.2-c++.so* 
       
   graphics-core22:
     after: [deps]
