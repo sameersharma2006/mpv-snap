@@ -6,6 +6,8 @@ confinement: strict
 compression: lzo
 architectures:
   - build-on: amd64
+  - build-on: arm64
+  - build-on: armhf
 
 environment:
   PYTHONPATH: ${SNAP}/lib/python3.10/site-packages:${SNAP}/usr/lib/python3/dist-packages
@@ -71,6 +73,8 @@ parts:
       - python3-mako
       - libvulkan-dev      
       - libepoxy-dev
+    prime:
+      - -usr/include  
       
   dav1d:
     source: https://code.videolan.org/videolan/dav1d.git
@@ -81,6 +85,8 @@ parts:
       - -Dprefix=/usr
     build-packages:
       - nasm
+    prime:
+      - -usr/include  
       
   ffmpeg:
     plugin: autotools
@@ -117,6 +123,10 @@ parts:
       - libnuma-dev
     stage-packages:
       - libmp3lame0
+    prime:
+      - -usr/include
+      - -usr/share/ffmpeg/examples
+      - -usr/share/man  
    
   libass:
     source: https://github.com/libass/libass/releases/download/0.17.1/libass-0.17.1.tar.xz
@@ -128,6 +138,8 @@ parts:
     build-packages:
       - libfontconfig-dev
       - libfreetype-dev  
+    prime:
+      - -usr/include 
      
   mpv:
     source: https://github.com/mpv-player/mpv.git
@@ -157,12 +169,10 @@ parts:
       - libcdio-paranoia-dev
       - libdrm-dev
       - libdvdnav-dev
-      - libegl-dev
       - libffmpeg-nvenc-dev
       - libgbm-dev
-      - libgl-dev
       - libjack-dev
-      - libjpeg-dev
+      - libjpeg-turbo8-dev
       - liblcms2-dev
       - liblua5.2-dev
       - libmujs-dev
@@ -172,19 +182,18 @@ parts:
       - libsixel-dev
       - libspirv-cross-c-shared-dev
       - libuchardet-dev
-      - libva-dev
       - libvdpau-dev
-      - libvulkan-dev
-      - libxinerama-dev
       - libxkbcommon-dev
       - libxpresent-dev
-      - libxrandr-dev
       - libxss-dev 
       - libxv-dev 
       - libzimg-dev
       - spirv-cross
       - libopenal-dev
-      - libsdl2-2.0-0
+      - libx264-dev
+      - libpipewire-0.3-dev 
+    prime:
+      - -usr/include  
       
   yt-dlp:
     plugin: python
@@ -200,19 +209,13 @@ parts:
       craftctl default
       sed -i 's/^certifi\b/#\0/' requirements.txt
     stage:
-      - -bin/activate
-      - -bin/activate.csh
-      - -bin/activate.fish
+      - -bin/activate*
       - -bin/Activate.ps1
-      - -bin/python
-      - -bin/python3
-      - -bin/python3.10
-      - -bin/pip
-      - -bin/pip3
-      - -bin/pip3.11
+      - -bin/python*
+      - -bin/pip*
       - -pyvenv.cfg
-      - -lib/python3.10/site-packages/setuptools*
-      - -lib/python3.10/site-packages/pip*
+      - -lib/**/setuptools*
+      - -lib/**/pip*
   
   deps:
     plugin: nil
@@ -233,16 +236,17 @@ parts:
       - libnuma1
       - libx264-163
       - libx265-199
-    stage:
-      - usr/lib
+      - libpipewire-0.3-0
     prime:
-      - -usr/lib/*/libavfilter.so*
-      - -usr/lib/*/libavformat.so*
-      - -usr/lib/*/libavcodec.so*
-      - -usr/lib/*/libavutil.so*
-      - -usr/lib/*/libswresample.so* 
+      - usr/lib
+      - -usr/lib/*/libavfilter*
+      - -usr/lib/*/libavformat*
+      - -usr/lib/*/libavcodec*
+      - -usr/lib/*/libavutil*
+      - -usr/lib/*/libswresample* 
       - -usr/lib/*/libva*
       - -usr/lib/libass* 
+      - -usr/lib/*/libass* 
       - -usr/lib/*/libdav1d* 
       - -usr/lib/*/liblua5.2-c++.so* 
       
