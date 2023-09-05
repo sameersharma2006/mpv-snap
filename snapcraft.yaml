@@ -71,7 +71,8 @@ parts:
       - glslang-dev
       - python3-mako
     prime:
-      - -usr/include  
+      - -usr/include 
+      - -usr/lib/*/pkgconfig 
 
   ffmpeg:
     plugin: autotools
@@ -97,7 +98,6 @@ parts:
       - --enable-libx265
     build-packages:
       - nasm
-      - libgnutls28-dev
       - libmp3lame-dev
       - libvorbis-dev
       - libopus-dev
@@ -139,22 +139,17 @@ parts:
       - libbluray-dev
       - libcaca-dev
       - libcdio-paranoia-dev
-      - libdrm-dev
       - libdvdnav-dev
       - libffmpeg-nvenc-dev
-      - libgbm-dev
       - libjack-dev
-      - libjpeg-turbo8-dev
       - liblua5.2-dev
       - libmujs-dev
-      - libpulse-dev
       - librubberband-dev
       - libsdl2-dev
       - libsixel-dev
       - libspirv-cross-c-shared-dev
       - libuchardet-dev
       - libvdpau-dev
-      - libxkbcommon-dev
       - libxpresent-dev
       - libxss-dev 
       - libxv-dev 
