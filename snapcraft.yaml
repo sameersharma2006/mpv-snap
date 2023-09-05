@@ -113,6 +113,7 @@ parts:
       - -usr/include
       - -usr/share/ffmpeg/examples
       - -usr/share/man  
+      - -usr/lib/*/pkgconfig
 
   mpv:
     source: https://github.com/mpv-player/mpv.git
@@ -146,7 +147,6 @@ parts:
       - libgbm-dev
       - libjack-dev
       - libjpeg-turbo8-dev
-      - liblcms2-dev
       - liblua5.2-dev
       - libmujs-dev
       - libpulse-dev
@@ -220,7 +220,8 @@ parts:
       - -usr/lib/*/libswresample* 
       - -usr/lib/*/libva*
       - -usr/lib/*/liblua5.2-c++.so* 
-      
+      - -usr/lib/*/libharfbuzz*
+       
   graphics-core22:
     after: [deps]
     source: https://github.com/MirServer/graphics-core22.git
