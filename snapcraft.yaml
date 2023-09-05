@@ -158,6 +158,7 @@ parts:
       - libopenal-dev
       - libx264-dev
       - libass-dev
+      - libjpeg-turbo8-dev
     prime:
       - -usr/include  
       
