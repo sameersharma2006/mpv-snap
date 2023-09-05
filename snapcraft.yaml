@@ -61,7 +61,7 @@ apps:
 parts:
   libplacebo:
     source: https://code.videolan.org/videolan/libplacebo.git
-    source-tag: v5.264.1
+    source-tag: v6.292.1
     plugin: meson
     meson-parameters:
       - -Dprefix=/usr
@@ -91,7 +91,6 @@ parts:
       - --enable-gnutls
       - --enable-libmp3lame
       - --enable-libvorbis
-      - --enable-libvpx
       - --enable-libdav1d
       - --enable-libopus
       - --enable-libx264
@@ -101,7 +100,6 @@ parts:
       - libgnutls28-dev
       - libmp3lame-dev
       - libvorbis-dev
-      - libvpx-dev
       - libopus-dev
       - libx264-dev
       - libx265-dev 
