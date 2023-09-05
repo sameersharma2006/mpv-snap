@@ -69,30 +69,15 @@ parts:
     build-packages:
       - spirv-tools
       - glslang-dev
-      - liblcms2-dev
       - python3-mako
-      - libvulkan-dev      
-      - libepoxy-dev
     prime:
       - -usr/include  
-      
-  dav1d:
-    source: https://code.videolan.org/videolan/dav1d.git
-    source-tag: 1.2.1 
-    after: [libplacebo]
-    plugin: meson
-    meson-parameters:
-      - -Dprefix=/usr
-    build-packages:
-      - nasm
-    prime:
-      - -usr/include  
-      
+
   ffmpeg:
     plugin: autotools
     source: https://ffmpeg.org/releases/ffmpeg-6.0.tar.xz
     source-checksum: sha256/57be87c22d9b49c112b6d24bc67d42508660e6b718b3db89c44e47e289137082
-    after: [dav1d]
+    after: [libplacebo]
     autotools-configure-parameters:
       - --prefix=/usr
       - --libdir=/usr/lib/$CRAFT_ARCH_TRIPLET
@@ -121,30 +106,18 @@ parts:
       - libx264-dev
       - libx265-dev 
       - libnuma-dev
+      - libdav1d-dev
     stage-packages:
       - libmp3lame0
     prime:
       - -usr/include
       - -usr/share/ffmpeg/examples
       - -usr/share/man  
-   
-  libass:
-    source: https://github.com/libass/libass/releases/download/0.17.1/libass-0.17.1.tar.xz
-    after: [ffmpeg]
-    plugin: autotools
-    autotools-configure-parameters:
-      - --prefix=/usr 
-      - --disable-static 
-    build-packages:
-      - libfontconfig-dev
-      - libfreetype-dev  
-    prime:
-      - -usr/include 
-     
+
   mpv:
     source: https://github.com/mpv-player/mpv.git
     source-tag: v0.36.0
-    after: [libass]
+    after: [ffmpeg]
     parse-info: [usr/share/metainfo/mpv.metainfo.xml]
     plugin: meson
     override-pull: |
@@ -191,7 +164,7 @@ parts:
       - spirv-cross
       - libopenal-dev
       - libx264-dev
-      - libpipewire-0.3-dev 
+      - libass-dev
     prime:
       - -usr/include  
       
@@ -236,7 +209,8 @@ parts:
       - libnuma1
       - libx264-163
       - libx265-199
-      - libpipewire-0.3-0
+      - libdav1d5
+      - libass9 
     prime:
       - usr/lib
       - -usr/lib/*/libavfilter*
@@ -245,9 +219,6 @@ parts:
       - -usr/lib/*/libavutil*
       - -usr/lib/*/libswresample* 
       - -usr/lib/*/libva*
-      - -usr/lib/libass* 
-      - -usr/lib/*/libass* 
-      - -usr/lib/*/libdav1d* 
       - -usr/lib/*/liblua5.2-c++.so* 
       
   graphics-core22:
@@ -273,5 +244,3 @@ parts:
       for snap in "gnome-42-2204" "core22" "gtk-common-themes"; do
           cd "/snap/$snap/current" && find . -type f,l -exec rm -f "$CRAFT_PRIME/{}" \;
       done  
-       
-         
