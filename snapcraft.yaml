@@ -56,11 +56,23 @@ parts:
       - -usr/include
       - -usr/lib/*/pkgconfig
 
+  dav1d:
+    source: https://code.videolan.org/videolan/dav1d.git
+    source-tag: 1.3.0
+    after: [libplacebo]
+    plugin: meson
+    meson-parameters:
+      - -Dprefix=/usr
+    build-packages:
+      - nasm
+    prime:
+      - -usr/include
+
   ffmpeg:
     plugin: autotools
     source: https://ffmpeg.org/releases/ffmpeg-6.0.tar.xz
     source-checksum: sha256/57be87c22d9b49c112b6d24bc67d42508660e6b718b3db89c44e47e289137082
-    after: [libplacebo]
+    after: [dav1d]
     autotools-configure-parameters:
       - --prefix=/usr
       - --libdir=/usr/lib/$CRAFT_ARCH_TRIPLET
@@ -86,7 +98,6 @@ parts:
       - libx264-dev
       - libx265-dev
       - libnuma-dev
-      - libdav1d-dev
     stage-packages:
       - libmp3lame0
     prime:
@@ -185,7 +196,6 @@ parts:
       - libnuma1
       - libx264-163
       - libx265-199
-      - libdav1d5
       - libass9
     prime:
       - usr/lib
