@@ -12,34 +12,16 @@ architectures:
 environment:
   PYTHONPATH: ${SNAP}/lib/python3.10/site-packages:${SNAP}/usr/lib/python3/dist-packages
 
-layout:
-  /usr/share/libdrm:
-    bind: $SNAP/graphics/libdrm
-  /usr/share/drirc.d:
-    symlink: $SNAP/graphics/drirc.d
-  /usr/share/X11/XErrorDB:
-    symlink: $SNAP/graphics/X11/XErrorDB
-  /usr/share/X11/locale:
-    symlink: $SNAP/graphics/X11/locale
-
-plugs:
-  graphics-core22:
-    interface: content
-    target: $SNAP/graphics
-    default-provider: mesa-core22
-
 slots:
   mpv:
     interface: dbus
     bus: session
     name: io.mpv.Mpv
   mpris:
-    name: mpv 
+    name: mpv
 
 apps:
   mpv:
-    command-chain:
-      - bin/graphics-core22-wrapper
     command: usr/bin/mpv
     extensions: [gnome]
     common-id: io.mpv.Mpv
@@ -61,7 +43,7 @@ apps:
 parts:
   libplacebo:
     source: https://code.videolan.org/videolan/libplacebo.git
-    source-tag: v6.292.1
+    source-tag: v6.338.1
     plugin: meson
     meson-parameters:
       - -Dprefix=/usr
@@ -71,8 +53,8 @@ parts:
       - glslang-dev
       - python3-mako
     prime:
-      - -usr/include 
-      - -usr/lib/*/pkgconfig 
+      - -usr/include
+      - -usr/lib/*/pkgconfig
 
   ffmpeg:
     plugin: autotools
@@ -102,7 +84,7 @@ parts:
       - libvorbis-dev
       - libopus-dev
       - libx264-dev
-      - libx265-dev 
+      - libx265-dev
       - libnuma-dev
       - libdav1d-dev
     stage-packages:
@@ -110,7 +92,7 @@ parts:
     prime:
       - -usr/include
       - -usr/share/ffmpeg/examples
-      - -usr/share/man  
+      - -usr/share/man
       - -usr/lib/*/pkgconfig
 
   mpv:
@@ -126,16 +108,16 @@ parts:
       patch -p1 < $CRAFT_PROJECT_DIR/local/patches/mpv-hwdec.patch
     meson-parameters:
       - -Dprefix=/usr
-      - -Dbuildtype=release 
-      - -Ddrm=enabled 
+      - -Dbuildtype=release
+      - -Ddrm=enabled
       - -Dwayland=enabled
       - -Dx11=enabled
       - -Dshaderc=disabled
     build-snaps:
-      - cmake  
+      - cmake
     build-packages:
       - libarchive-dev
-      - libasound2-dev 
+      - libasound2-dev
       - libbluray-dev
       - libcaca-dev
       - libcdio-paranoia-dev
@@ -151,8 +133,8 @@ parts:
       - libuchardet-dev
       - libvdpau-dev
       - libxpresent-dev
-      - libxss-dev 
-      - libxv-dev 
+      - libxss-dev
+      - libxv-dev
       - libzimg-dev
       - spirv-cross
       - libopenal-dev
@@ -160,13 +142,13 @@ parts:
       - libass-dev
       - libjpeg-turbo8-dev
     prime:
-      - -usr/include  
-      
+      - -usr/include
+
   yt-dlp:
     plugin: python
     after: [mpv]
-    source: https://github.com/yt-dlp/yt-dlp/releases/download/2023.07.06/yt-dlp.tar.gz
-    source-checksum: sha256/6d2115b84b6c11867f92cf4c23705b536bfa0ba9d538b1885f52da6756f8c980
+    source: https://github.com/yt-dlp/yt-dlp/releases/download/2023.10.13/yt-dlp.tar.gz
+    source-checksum: sha256/64944f4452a7657b5fb31ae55d823d9411a1a29f9c1071d33fa3e6286e20522a
     python-packages:
       - pyxattr==0.8.1
     build-environment:
@@ -183,7 +165,7 @@ parts:
       - -pyvenv.cfg
       - -lib/**/setuptools*
       - -lib/**/pip*
-  
+
   deps:
     plugin: nil
     after: [yt-dlp]
@@ -204,33 +186,24 @@ parts:
       - libx264-163
       - libx265-199
       - libdav1d5
-      - libass9 
+      - libass9
     prime:
       - usr/lib
       - -usr/lib/*/libavfilter*
       - -usr/lib/*/libavformat*
       - -usr/lib/*/libavcodec*
       - -usr/lib/*/libavutil*
-      - -usr/lib/*/libswresample* 
+      - -usr/lib/*/libswresample*
       - -usr/lib/*/libva*
-      - -usr/lib/*/liblua5.2-c++.so* 
+      - -usr/lib/*/liblua5.2-c++.so*
       - -usr/lib/*/libharfbuzz*
-       
-  graphics-core22:
-    after: [deps]
-    source: https://github.com/MirServer/graphics-core22.git
-    plugin: dump
-    override-prime: |
-      craftctl default
-      ${CRAFT_PART_SRC}/bin/graphics-core22-cleanup mesa-core22 nvidia-core22
-    prime:
-      - bin/graphics-core22-wrapper
-      
+      - -usr/lib/*/pkgconfig*
+
   cleanup:
-    after:  
-      - graphics-core22
+    after:
+      - deps
     plugin: nil
-    build-snaps: 
+    build-snaps:
       - gnome-42-2204
       - core22
       - gtk-common-themes
@@ -238,4 +211,4 @@ parts:
       set -eux
       for snap in "gnome-42-2204" "core22" "gtk-common-themes"; do
           cd "/snap/$snap/current" && find . -type f,l -exec rm -f "$CRAFT_PRIME/{}" \;
-      done  
+      done
