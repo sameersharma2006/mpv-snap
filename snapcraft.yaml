@@ -212,6 +212,7 @@ parts:
       - -usr/lib/*/liblua5.2-c++.so*
       - -usr/lib/*/libharfbuzz*
       - -usr/lib/*/pkgconfig*
+      - -usr/lib/arm-linux-gnueabihf/libnuma.so*
 
   cleanup:
     after:
