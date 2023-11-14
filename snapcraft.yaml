@@ -71,8 +71,8 @@ parts:
 
   ffmpeg:
     plugin: autotools
-    source: https://ffmpeg.org/releases/ffmpeg-6.0.tar.xz
-    source-checksum: sha256/57be87c22d9b49c112b6d24bc67d42508660e6b718b3db89c44e47e289137082
+    source: https://ffmpeg.org/releases/ffmpeg-6.1.tar.xz
+    source-checksum: sha256/488c76e57dd9b3bee901f71d5c95eaf1db4a5a31fe46a28654e837144207c270
     after: [dav1d]
     autotools-configure-parameters:
       - --prefix=/usr
@@ -169,7 +169,7 @@ parts:
     override-pull: |
       craftctl default
       sed -i 's/^certifi\b/#\0/' requirements.txt
-    stage:
+    prime:
       - -bin/activate*
       - -bin/Activate.ps1
       - -bin/python*
@@ -177,6 +177,8 @@ parts:
       - -pyvenv.cfg
       - -lib/**/setuptools*
       - -lib/**/pip*
+      - -share/zsh
+      - -share/fish
 
   deps:
     plugin: nil
