@@ -1,0 +1,13 @@
+diff --git a/mpris.c b/mpris.c
+index 66a2108..b7cdd1b 100644
+--- a/mpris.c
++++ b/mpris.c
+@@ -513,7 +513,7 @@ static GVariant *get_property_root(G_GNUC_UNUSED GDBusConnection *connection,
+         ret = g_variant_new_string("mpv");
+ 
+     } else if (g_strcmp0(property_name, "DesktopEntry") == 0) {
+-        ret = g_variant_new_string("mpv");
++        ret = g_variant_new_string("mpv_mpv");
+ 
+     } else if (g_strcmp0(property_name, "SupportedUriSchemes") == 0) {
+         GVariantBuilder builder;
