@@ -54,10 +54,7 @@ parts:
       - SYS_SCRIPTS_DIR=/usr/share/mpv/scripts
     override-pull: |
       craftctl default
-      patch -p1 < $CRAFT_PROJECT_DIR/local/mpris.patch
-    build-environment:
-      - PKG_CONFIG_PATH: /snap/ffmpeg-2204-sdk/current/usr/lib/$CRAFT_ARCH_TRIPLET/pkgconfig:${PKG_CONFIG_PATH}
-      - LD_LIBRARY_PATH: /snap/ffmpeg-2204-sdk/current/usr/lib/$CRAFT_ARCH_TRIPLET:${LD_LIBRARY_PATH}
+      patch -p1 < $CRAFT_PROJECT_DIR/local/mpris.patch 
     organize: 
       snap/mpv/current: .
 
