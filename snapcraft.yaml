@@ -54,8 +54,8 @@ parts:
       - SYS_SCRIPTS_DIR=/usr/share/mpv/scripts
     override-pull: |
       craftctl default
-      patch -p1 < $CRAFT_PROJECT_DIR/local/mpris.patch 
-    organize: 
+      patch -p1 < $CRAFT_PROJECT_DIR/local/patches/mpris.patch
+    organize:
       snap/mpv/current: .
 
   libplacebo:
@@ -177,7 +177,7 @@ parts:
       - libjpeg-turbo8-dev
     prime:
       - -usr/include
-    organize: 
+    organize:
       snap/mpv/current: .
 
   yt-dlp:
