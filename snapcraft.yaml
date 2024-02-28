@@ -60,7 +60,7 @@ parts:
 
   libplacebo:
     source: https://code.videolan.org/videolan/libplacebo.git
-    source-tag: v6.338.1
+    source-tag: v6.338.2
     source-depth: 1
     plugin: meson
     meson-parameters:
@@ -76,7 +76,7 @@ parts:
 
   dav1d:
     source: https://code.videolan.org/videolan/dav1d.git
-    source-tag: 1.3.0
+    source-tag: 1.4.0
     source-depth: 1
     after: [libplacebo]
     plugin: meson
@@ -183,8 +183,7 @@ parts:
   yt-dlp:
     plugin: python
     after: [mpv]
-    source: https://github.com/yt-dlp/yt-dlp/releases/download/2023.11.16/yt-dlp.tar.gz
-    source-checksum: sha256/aa7fb7e49b57b1b5ac439a72568575e4df904ffc30417e19e644990e7239ac53
+    source: https://github.com/yt-dlp/yt-dlp/releases/download/2023.12.30/yt-dlp.tar.gz
     python-packages:
       - pyxattr==0.8.1
     build-environment:
