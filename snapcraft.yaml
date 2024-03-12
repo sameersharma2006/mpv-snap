@@ -183,15 +183,12 @@ parts:
   yt-dlp:
     plugin: python
     after: [mpv]
-    source: https://github.com/yt-dlp/yt-dlp/releases/download/2023.12.30/yt-dlp.tar.gz
+    source: https://github.com/yt-dlp/yt-dlp/releases/download/2024.03.10/yt-dlp.tar.gz
     python-packages:
       - pyxattr==0.8.1
     build-environment:
       - PATH: ${CRAFT_PART_INSTALL}/bin:${PATH}
       - PYTHONPATH: ""
-    override-pull: |
-      craftctl default
-      sed -i 's/^certifi\b/#\0/' requirements.txt
     prime:
       - -bin/activate*
       - -bin/Activate.ps1
