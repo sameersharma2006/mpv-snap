@@ -76,7 +76,7 @@ parts:
 
   dav1d:
     source: https://code.videolan.org/videolan/dav1d.git
-    source-tag: 1.4.0
+    source-tag: 1.4.1
     source-depth: 1
     after: [libplacebo]
     plugin: meson
