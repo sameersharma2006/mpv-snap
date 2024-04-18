@@ -232,3 +232,4 @@ parts:
       - usr/lib/*/libx265*
       - usr/lib/*/libass*
       - usr/lib/*/libvdpau*
+      - -usr/lib/arm-linux-gnueabihf/libnuma.so*
