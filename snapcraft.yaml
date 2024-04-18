@@ -144,10 +144,10 @@ parts:
       - -Dwayland=enabled
       - -Dx11=enabled
       - -Dshaderc=disabled
-      - -Dpipewire=false
-      - -Dalsa=false
-      - -Djack=false
-      - -Dsndio=false
+      - -Dpipewire=disabled
+      - -Dalsa=disabled
+      - -Djack=disabled
+      - -Dsndio=disabled
     build-packages:
       - cmake
       - libarchive-dev
