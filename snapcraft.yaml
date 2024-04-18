@@ -33,7 +33,6 @@ apps:
       - network-status
       - network-bind
       - removable-media
-      - optical-drive
       - unity7
       - screen-inhibit-control
       - bluez
@@ -90,7 +89,7 @@ parts:
 
   ffmpeg:
     plugin: autotools
-    source: https://ffmpeg.org/releases/ffmpeg-6.1.1.tar.gz
+    source: https://ffmpeg.org/releases/ffmpeg-7.0.tar.gz
     after: [dav1d]
     autotools-configure-parameters:
       - --prefix=/usr
@@ -127,7 +126,7 @@ parts:
 
   mpv:
     source: https://github.com/mpv-player/mpv.git
-    source-tag: v0.37.0
+    source-tag: v0.38.0
     source-depth: 1
     after: [ffmpeg]
     parse-info: [usr/share/metainfo/mpv.metainfo.xml]
@@ -145,18 +144,16 @@ parts:
       - -Dwayland=enabled
       - -Dx11=enabled
       - -Dshaderc=disabled
-      - -Dlibmpv=true
-    build-snaps:
-      - cmake
+      - -Dpipewire=false
+      - -Dalsa=false
+      - -Djack=false
+      - -Dsndio=false
     build-packages:
+      - cmake
       - libarchive-dev
-      - libasound2-dev
       - libbluray-dev
       - libcaca-dev
-      - libcdio-paranoia-dev
-      - libdvdnav-dev
       - libffmpeg-nvenc-dev
-      - libjack-dev
       - liblua5.2-dev
       - libmujs-dev
       - librubberband-dev
@@ -176,16 +173,13 @@ parts:
       - libjpeg-turbo8-dev
     prime:
       - -usr/include
-      - -usr/lib/*/libmpv.so*
     organize:
       snap/mpv/current: .
 
   yt-dlp:
     plugin: python
     after: [mpv]
-    source: https://github.com/yt-dlp/yt-dlp/releases/download/2024.03.10/yt-dlp.tar.gz
-    python-packages:
-      - pyxattr==0.8.1
+    source: https://github.com/yt-dlp/yt-dlp/releases/download/2024.04.09/yt-dlp.tar.gz
     build-environment:
       - PATH: ${CRAFT_PART_INSTALL}/bin:${PATH}
       - PYTHONPATH: ""
@@ -197,8 +191,9 @@ parts:
       - -pyvenv.cfg
       - -lib/**/setuptools*
       - -lib/**/pip*
-      - -share/zsh
-      - -share/fish
+      - -share/doc
+      - -share/man
+      - -include
 
   deps:
     plugin: nil
@@ -212,7 +207,6 @@ parts:
       - libmujs1
       - librubberband2
       - libsixel1
-      - libsndio7.0
       - libuchardet0
       - libudfread0
       - libzimg2
@@ -222,30 +216,19 @@ parts:
       - libass9
       - libvdpau1
     prime:
-      - usr/lib
-      - etc/vdpau_wrapper.cfg
-      - -usr/lib/*/libavfilter*
-      - -usr/lib/*/libavformat*
-      - -usr/lib/*/libavcodec*
-      - -usr/lib/*/libavutil*
-      - -usr/lib/*/libswresample*
-      - -usr/lib/*/libva*
-      - -usr/lib/*/libdav1d*
-      - -usr/lib/*/liblua5.2-c++.so*
-      - -usr/lib/*/libharfbuzz*
-      - -usr/lib/*/pkgconfig*
-      - -usr/lib/arm-linux-gnueabihf/libnuma.so*
-
-  cleanup:
-    after:
-      - deps
-    plugin: nil
-    build-snaps:
-      - gnome-42-2204
-      - core22
-      - gtk-common-themes
-    override-prime: |
-      set -eux
-      for snap in "gnome-42-2204" "core22" "gtk-common-themes"; do
-          cd "/snap/$snap/current" && find . -type f,l -exec rm -f "$CRAFT_PRIME/{}" \;
-      done
+      - usr/lib/*/libXpresent*
+      - usr/lib/*/libXss*
+      - usr/lib/*/libbluray*
+      - usr/lib/*/libXv*
+      - usr/lib/*/liblua5.2.so*
+      - usr/lib/*/libmujs*
+      - usr/lib/*/librubberband*
+      - usr/lib/*/libsixel*
+      - usr/lib/*/libuchardet*
+      - usr/lib/*/libudfread*
+      - usr/lib/*/libzimg*
+      - usr/lib/*/libnuma*
+      - usr/lib/*/libx264*
+      - usr/lib/*/libx265*
+      - usr/lib/*/libass*
+      - usr/lib/*/libvdpau*
