@@ -148,6 +148,7 @@ parts:
       - -Dalsa=disabled
       - -Djack=disabled
       - -Dsndio=disabled
+      - -Dlibmpv=true
     build-packages:
       - cmake
       - libarchive-dev
@@ -173,6 +174,7 @@ parts:
       - libjpeg-turbo8-dev
     prime:
       - -usr/include
+      - -usr/lib/*/libmpv.so*
     organize:
       snap/mpv/current: .
 
