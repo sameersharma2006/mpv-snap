@@ -109,6 +109,7 @@ parts:
       - --enable-libx264
       - --enable-libx265
       - --enable-libvpx
+      - --enable-libass
     build-packages:
       - nasm
       - libmp3lame-dev
@@ -118,8 +119,7 @@ parts:
       - libx265-dev
       - libnuma-dev
       - libvpx-dev
-    stage-packages:
-      - libmp3lame0
+      - libass-dev
     prime:
       - -usr/include
       - -usr/share/ffmpeg/examples
@@ -171,8 +171,6 @@ parts:
       - libzimg-dev
       - spirv-cross
       - libopenal-dev
-      - libx264-dev
-      - libass-dev
       - libjpeg-turbo8-dev
     prime:
       - -usr/include
@@ -220,6 +218,10 @@ parts:
       - libass9
       - libvdpau1
       - libvpx7
+      - libopus0
+      - libmp3lame0
+      - libvorbis0a
+      - libvorbisenc2
     prime:
       - usr/lib/*/libXpresent*
       - usr/lib/*/libXss*
@@ -238,4 +240,8 @@ parts:
       - usr/lib/*/libass*
       - usr/lib/*/libvdpau*
       - usr/lib/*/libvpx*
+      - usr/lib/*/libopus*
+      - usr/lib/*/libmp3lame*
+      - usr/lib/*/libvorbis*
+      - usr/lib/*/libogg*
       - -usr/lib/arm-linux-gnueabihf/libnuma.so*
