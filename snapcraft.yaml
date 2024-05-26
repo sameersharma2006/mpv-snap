@@ -75,7 +75,7 @@ parts:
 
   dav1d:
     source: https://code.videolan.org/videolan/dav1d.git
-    source-tag: 1.4.1
+    source-tag: 1.4.2
     source-depth: 1
     after: [libplacebo]
     plugin: meson
@@ -89,7 +89,7 @@ parts:
 
   ffmpeg:
     plugin: autotools
-    source: https://ffmpeg.org/releases/ffmpeg-7.0.tar.gz
+    source: https://ffmpeg.org/releases/ffmpeg-7.0.1.tar.gz
     after: [dav1d]
     autotools-configure-parameters:
       - --prefix=/usr
