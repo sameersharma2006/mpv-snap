@@ -46,7 +46,6 @@ parts:
       - ffmpeg
     source: https://github.com/hoyon/mpv-mpris.git
     source-tag: '1.1'
-    source-depth: 1
     plugin: make
     make-parameters:
       - PREFIX=/snap/mpv/current/usr
@@ -59,8 +58,7 @@ parts:
 
   libplacebo:
     source: https://code.videolan.org/videolan/libplacebo.git
-    source-tag: v6.338.2
-    source-depth: 1
+    source-tag: 'v7.349.0'
     plugin: meson
     meson-parameters:
       - -Dprefix=/usr
@@ -75,8 +73,7 @@ parts:
 
   dav1d:
     source: https://code.videolan.org/videolan/dav1d.git
-    source-tag: 1.4.2
-    source-depth: 1
+    source-tag: '1.4.3'
     after: [libplacebo]
     plugin: meson
     meson-parameters:
@@ -128,8 +125,7 @@ parts:
 
   mpv:
     source: https://github.com/mpv-player/mpv.git
-    source-tag: v0.38.0
-    source-depth: 1
+    source-tag: 'v0.38.0'
     after: [ffmpeg]
     parse-info: [usr/share/metainfo/mpv.metainfo.xml]
     plugin: meson
@@ -181,7 +177,7 @@ parts:
   yt-dlp:
     plugin: python
     after: [mpv]
-    source: https://github.com/yt-dlp/yt-dlp/releases/download/2024.05.27/yt-dlp.tar.gz
+    source: https://github.com/yt-dlp/yt-dlp/releases/download/2024.07.09/yt-dlp.tar.gz
     build-environment:
       - PATH: ${CRAFT_PART_INSTALL}/bin:${PATH}
       - PYTHONPATH: ""
