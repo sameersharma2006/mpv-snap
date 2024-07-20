@@ -1,16 +1,15 @@
 name: mpv
-base: core22
+base: core24
 adopt-info: mpv
 grade: stable
 confinement: strict
 compression: lzo
-architectures:
-  - build-on: amd64
-  - build-on: arm64
-  - build-on: armhf
-
+platforms:
+  amd64:
+  arm64:
+  
 environment:
-  PYTHONPATH: ${SNAP}/lib/python3.10/site-packages:${SNAP}/usr/lib/python3/dist-packages
+  PYTHONPATH: ${SNAP}/lib/python3.12/site-packages:${SNAP}/usr/lib/python3/dist-packages
 
 slots:
   mpv:
@@ -35,15 +34,12 @@ apps:
       - removable-media
       - unity7
       - screen-inhibit-control
-      - bluez
     slots:
       - mpris
 
 parts:
   mpris:
-    after:
-      - mpv
-      - ffmpeg
+    after: [mpv, ffmpeg]
     source: https://github.com/hoyon/mpv-mpris.git
     source-tag: '1.1'
     plugin: make
@@ -56,38 +52,9 @@ parts:
     organize:
       snap/mpv/current: .
 
-  libplacebo:
-    source: https://code.videolan.org/videolan/libplacebo.git
-    source-tag: 'v7.349.0'
-    plugin: meson
-    meson-parameters:
-      - -Dprefix=/usr
-      - -Dshaderc=disabled
-    build-packages:
-      - spirv-tools
-      - glslang-dev
-      - python3-mako
-    prime:
-      - -usr/include
-      - -usr/lib/*/pkgconfig
-
-  dav1d:
-    source: https://code.videolan.org/videolan/dav1d.git
-    source-tag: '1.4.3'
-    after: [libplacebo]
-    plugin: meson
-    meson-parameters:
-      - -Dprefix=/usr
-    build-packages:
-      - nasm
-    prime:
-      - -usr/include
-      - -usr/lib/*/pkgconfig
-
   ffmpeg:
     plugin: autotools
     source: https://ffmpeg.org/releases/ffmpeg-7.0.1.tar.gz
-    after: [dav1d]
     autotools-configure-parameters:
       - --prefix=/usr
       - --libdir=/usr/lib/$CRAFT_ARCH_TRIPLET
@@ -157,7 +124,6 @@ parts:
       - libarchive-dev
       - libbluray-dev
       - libcaca-dev
-      - libffmpeg-nvenc-dev
       - liblua5.2-dev
       - libmujs-dev
       - librubberband-dev
@@ -165,7 +131,7 @@ parts:
       - libsixel-dev
       - libspirv-cross-c-shared-dev
       - libuchardet-dev
-      - libvdpau-dev
+      #- libvdpau-dev
       - libxpresent-dev
       - libxss-dev
       - libxv-dev
@@ -217,7 +183,7 @@ parts:
       - libx264-163
       - libx265-199
       - libass9
-      - libvdpau1
+      #- libvdpau1
       - libvpx7
       - libopus0
       - libmp3lame0
@@ -241,7 +207,7 @@ parts:
       - usr/lib/*/libx264*
       - usr/lib/*/libx265*
       - usr/lib/*/libass*
-      - usr/lib/*/libvdpau*
+      #- usr/lib/*/libvdpau*
       - usr/lib/*/libvpx*
       - usr/lib/*/libopus*
       - usr/lib/*/libmp3lame*
@@ -249,4 +215,3 @@ parts:
       - usr/lib/*/libogg*
       - usr/lib/*/libaom*
       - usr/lib/*/libfdk*
-      - -usr/lib/arm-linux-gnueabihf/libnuma.so*
