@@ -89,6 +89,7 @@ parts:
       - libass-dev
       - libaom-dev
       - libfdk-aac-dev
+      - libdav1d-dev
     prime:
       - -usr/include
       - -usr/share/ffmpeg/examples
@@ -113,7 +114,6 @@ parts:
       - -Ddrm=enabled
       - -Dwayland=enabled
       - -Dx11=enabled
-      - -Dshaderc=disabled
       - -Dpipewire=disabled
       - -Dalsa=disabled
       - -Djack=disabled
@@ -139,6 +139,8 @@ parts:
       - spirv-cross
       - libopenal-dev
       - libjpeg-turbo8-dev
+      - libshaderc-dev
+      - libplacebo-dev
     prime:
       - -usr/include
       - -usr/lib/*/libmpv.so*
@@ -180,17 +182,20 @@ parts:
       - libudfread0
       - libzimg2
       - libnuma1
-      - libx264-163
+      - libx264-164
       - libx265-199
       - libass9
       #- libvdpau1
-      - libvpx7
+      - libvpx9
       - libopus0
       - libmp3lame0
       - libvorbis0a
       - libvorbisenc2
       - libaom3
       - libfdk-aac2
+      - libdav1d7
+      - libplacebo338
+      - libshaderc1
     prime:
       - usr/lib/*/libXpresent*
       - usr/lib/*/libXss*
@@ -215,3 +220,8 @@ parts:
       - usr/lib/*/libogg*
       - usr/lib/*/libaom*
       - usr/lib/*/libfdk*
+      - usr/lib/*/libdav1d*
+      - usr/lib/*/libshaderc*
+      - usr/lib/*/libplacebo*
+      - usr/lib/*/libvulkan*
+      - usr/lib/*/liblcms2*
