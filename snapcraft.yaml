@@ -4,12 +4,17 @@ adopt-info: mpv
 grade: stable
 confinement: strict
 compression: lzo
+license: GPL-2.0-or-later
+issues:
+  - https://codeberg.org/sameersharma2006/mpv-snap/issues
+  - https://bugs.launchpad.net/mpv-snap
+source-code: https://codeberg.org/sameersharma2006/mpv-snap/src/branch/main/snapcraft.yaml
 platforms:
   amd64:
   arm64:
-  
+
 environment:
-  PYTHONPATH: ${SNAP}/lib/python3.12/site-packages:${SNAP}/usr/lib/python3/dist-packages
+  PYTHONPATH: ${SNAP}/lib/python3.12/site-packages
 
 slots:
   mpv:
@@ -38,26 +43,12 @@ apps:
       - mpris
 
 parts:
-  mpris:
-    after: [mpv, ffmpeg]
-    source: https://github.com/hoyon/mpv-mpris.git
-    source-tag: '1.1'
-    plugin: make
-    make-parameters:
-      - PREFIX=/snap/mpv/current/usr
-      - SYS_SCRIPTS_DIR=/usr/share/mpv/scripts
-    override-pull: |
-      craftctl default
-      patch -p1 < $CRAFT_PROJECT_DIR/local/patches/mpris.patch
-    organize:
-      snap/mpv/current: .
-
   ffmpeg:
     plugin: autotools
     source: https://ffmpeg.org/releases/ffmpeg-7.0.1.tar.gz
     autotools-configure-parameters:
       - --prefix=/usr
-      - --libdir=/usr/lib/$CRAFT_ARCH_TRIPLET
+      - --libdir=/usr/lib/$CRAFT_ARCH_TRIPLET_BUILD_FOR
       - --disable-debug
       - --disable-doc
       - --disable-static
@@ -77,6 +68,8 @@ parts:
       - --enable-libaom
       - --enable-libfdk-aac
       - --enable-nonfree
+      #- --enable-cuda-nvcc
+      #- --enable-libnpp
     build-packages:
       - nasm
       - libmp3lame-dev
@@ -90,6 +83,8 @@ parts:
       - libaom-dev
       - libfdk-aac-dev
       - libdav1d-dev
+      #- libffmpeg-nvenc-dev
+      #- nvidia-cuda-toolkit-gcc
     prime:
       - -usr/include
       - -usr/share/ffmpeg/examples
@@ -119,6 +114,8 @@ parts:
       - -Djack=disabled
       - -Dsndio=disabled
       - -Dlibmpv=true
+      - -Dshaderc=disabled
+      - -Dmanpage-build=disabled
     build-packages:
       - cmake
       - libarchive-dev
@@ -131,7 +128,7 @@ parts:
       - libsixel-dev
       - libspirv-cross-c-shared-dev
       - libuchardet-dev
-      #- libvdpau-dev
+      - libvdpau-dev
       - libxpresent-dev
       - libxss-dev
       - libxv-dev
@@ -139,17 +136,33 @@ parts:
       - spirv-cross
       - libopenal-dev
       - libjpeg-turbo8-dev
-      - libshaderc-dev
       - libplacebo-dev
     prime:
       - -usr/include
-      - -usr/lib/*/libmpv.so*
+      - -usr/lib/*/libmpv*
+      - -usr/lib/*/pkgconfig
+      - -usr/share/metainfo
+      - -usr/share/doc
+    organize:
+      snap/mpv/current: .
+
+  mpris:
+    after: [mpv]
+    source: https://github.com/hoyon/mpv-mpris.git
+    source-tag: '1.1'
+    plugin: make
+    make-parameters:
+      - PREFIX=/snap/mpv/current/usr
+      - SYS_SCRIPTS_DIR=/usr/share/mpv/scripts
+    override-pull: |
+      craftctl default
+      patch -p1 < $CRAFT_PROJECT_DIR/local/patches/mpris.patch
     organize:
       snap/mpv/current: .
 
   yt-dlp:
     plugin: python
-    after: [mpv]
+    after: [mpris]
     source: https://github.com/yt-dlp/yt-dlp/releases/download/2024.07.09/yt-dlp.tar.gz
     build-environment:
       - PATH: ${CRAFT_PART_INSTALL}/bin:${PATH}
@@ -185,7 +198,6 @@ parts:
       - libx264-164
       - libx265-199
       - libass9
-      #- libvdpau1
       - libvpx9
       - libopus0
       - libmp3lame0
@@ -195,7 +207,7 @@ parts:
       - libfdk-aac2
       - libdav1d7
       - libplacebo338
-      - libshaderc1
+      - libunibreak5
     prime:
       - usr/lib/*/libXpresent*
       - usr/lib/*/libXss*
@@ -212,7 +224,6 @@ parts:
       - usr/lib/*/libx264*
       - usr/lib/*/libx265*
       - usr/lib/*/libass*
-      #- usr/lib/*/libvdpau*
       - usr/lib/*/libvpx*
       - usr/lib/*/libopus*
       - usr/lib/*/libmp3lame*
@@ -221,7 +232,6 @@ parts:
       - usr/lib/*/libaom*
       - usr/lib/*/libfdk*
       - usr/lib/*/libdav1d*
-      - usr/lib/*/libshaderc*
       - usr/lib/*/libplacebo*
-      - usr/lib/*/libvulkan*
       - usr/lib/*/liblcms2*
+      - usr/lib/*/libunibreak*
