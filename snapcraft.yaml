@@ -119,7 +119,6 @@ parts:
     build-packages:
       - cmake
       - libarchive-dev
-      - libbluray-dev
       - libcaca-dev
       - liblua5.2-dev
       - libmujs-dev
@@ -185,10 +184,9 @@ parts:
     stage-packages:
       - libxpresent1
       - libxss1
-      - libbluray2
       - libxv1
       - liblua5.2-0
-      - libmujs1
+      - libmujs3
       - librubberband2
       - libsixel1
       - libuchardet0
@@ -211,7 +209,6 @@ parts:
     prime:
       - usr/lib/*/libXpresent*
       - usr/lib/*/libXss*
-      - usr/lib/*/libbluray*
       - usr/lib/*/libXv*
       - usr/lib/*/liblua5.2.so*
       - usr/lib/*/libmujs*
