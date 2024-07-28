@@ -190,7 +190,6 @@ parts:
       - librubberband2
       - libsixel1
       - libuchardet0
-      - libudfread0
       - libzimg2
       - libnuma1
       - libx264-164
@@ -206,6 +205,8 @@ parts:
       - libdav1d7
       - libplacebo338
       - libunibreak5
+      - libfftw3-double3
+      - libsamplerate0
     prime:
       - usr/lib/*/libXpresent*
       - usr/lib/*/libXss*
@@ -215,7 +216,6 @@ parts:
       - usr/lib/*/librubberband*
       - usr/lib/*/libsixel*
       - usr/lib/*/libuchardet*
-      - usr/lib/*/libudfread*
       - usr/lib/*/libzimg*
       - usr/lib/*/libnuma*
       - usr/lib/*/libx264*
@@ -232,3 +232,5 @@ parts:
       - usr/lib/*/libplacebo*
       - usr/lib/*/liblcms2*
       - usr/lib/*/libunibreak*
+      - usr/lib/*/libfftw3*
+      - usr/lib/*/libsamplerate*
