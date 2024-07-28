@@ -232,5 +232,5 @@ parts:
       - usr/lib/*/libplacebo*
       - usr/lib/*/liblcms2*
       - usr/lib/*/libunibreak*
-      - usr/lib/*/libfftw3*
+      - usr/lib/*/libfftw3.so*
       - usr/lib/*/libsamplerate*
