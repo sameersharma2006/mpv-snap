@@ -162,7 +162,7 @@ parts:
   yt-dlp:
     plugin: python
     after: [mpris]
-    source: https://github.com/yt-dlp/yt-dlp/releases/download/2024.07.09/yt-dlp.tar.gz
+    source: https://github.com/yt-dlp/yt-dlp/releases/download/2024.08.06/yt-dlp.tar.gz
     build-environment:
       - PATH: ${CRAFT_PART_INSTALL}/bin:${PATH}
       - PYTHONPATH: ""
@@ -195,12 +195,6 @@ parts:
       - libx264-164
       - libx265-199
       - libass9
-      - libvpx9
-      - libopus0
-      - libmp3lame0
-      - libvorbis0a
-      - libvorbisenc2
-      - libaom3
       - libfdk-aac2
       - libdav1d7
       - libplacebo338
@@ -221,16 +215,9 @@ parts:
       - usr/lib/*/libx264*
       - usr/lib/*/libx265*
       - usr/lib/*/libass*
-      - usr/lib/*/libvpx*
-      - usr/lib/*/libopus*
-      - usr/lib/*/libmp3lame*
-      - usr/lib/*/libvorbis*
-      - usr/lib/*/libogg*
-      - usr/lib/*/libaom*
       - usr/lib/*/libfdk*
       - usr/lib/*/libdav1d*
       - usr/lib/*/libplacebo*
-      - usr/lib/*/liblcms2*
       - usr/lib/*/libunibreak*
       - usr/lib/*/libfftw3.so*
       - usr/lib/*/libsamplerate*
