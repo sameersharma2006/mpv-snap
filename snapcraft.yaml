@@ -93,7 +93,7 @@ parts:
 
   mpv:
     source: https://github.com/mpv-player/mpv.git
-    source-tag: 'v0.39.0'
+    source-tag: 'v0.38.0'
     after: [ffmpeg]
     parse-info: [usr/share/metainfo/mpv.metainfo.xml]
     plugin: meson
@@ -101,12 +101,10 @@ parts:
       craftctl default
       craftctl set version=$(git describe --tags --abbrev=0 | cut -c 2-)
       sed -e 's|Icon=mpv|Icon=${SNAP}/usr/share/icons/hicolor/scalable/apps/mpv.svg|' -i etc/mpv.desktop
-      patch -p1 < $CRAFT_PROJECT_DIR/local/patches/hwdec.patch
+      patch -p1 < $CRAFT_PROJECT_DIR/local/patches/mpv-hwdec.patch
     meson-parameters:
-      #- -Dprefix=/snap/mpv/current/usr
-      #- -Dsysconfdir=/snap/mpv/current/usr/share
-      - -Dprefix=/usr
-      - -Dsysconfdir=/usr/share
+      - -Dprefix=/snap/mpv/current/usr
+      - -Dsysconfdir=/snap/mpv/current/usr/share
       - -Dbuildtype=release
       - -Ddrm=enabled
       - -Dwayland=enabled
@@ -144,8 +142,8 @@ parts:
       - -usr/lib/*/pkgconfig
       - -usr/share/metainfo
       - -usr/share/doc
-    #organize:
-      #snap/mpv/current: .
+    organize:
+      snap/mpv/current: .
 
   mpris:
     after: [mpv]
@@ -164,7 +162,7 @@ parts:
   yt-dlp:
     plugin: python
     after: [mpris]
-    source: https://github.com/yt-dlp/yt-dlp/releases/download/2024.09.27/yt-dlp.tar.gz
+    source: https://github.com/yt-dlp/yt-dlp/releases/download/2025.01.26/yt-dlp.tar.gz
     build-environment:
       - PATH: ${CRAFT_PART_INSTALL}/bin:${PATH}
       - PYTHONPATH: ""
