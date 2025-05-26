@@ -1,5 +1,5 @@
---- a/mpv/video/decode/vd_lavc.c	2025-05-26 17:03:21.184693216 +0530
-+++ b/mpv/video/decode/vd_lavc.c	2025-05-26 17:04:46.917189124 +0530
+--- a/video/decode/vd_lavc.c	2025-05-26 17:48:29.055420750 +0530
++++ b/video/decode/vd_lavc.c	2025-05-26 17:51:09.494305607 +0530
 @@ -162,7 +162,7 @@
      .size = sizeof(struct hwdec_opts),
      .defaults = &(const struct hwdec_opts){
