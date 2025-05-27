@@ -1,11 +1,11 @@
---- a/video/decode/vd_lavc.c	2025-05-26 17:48:29.055420750 +0530
-+++ b/video/decode/vd_lavc.c	2025-05-26 17:51:09.494305607 +0530
+--- a/video/decode/vd_lavc.c	2025-05-27 09:49:48.063974897 +0530
++++ b/video/decode/vd_lavc.c	2025-05-27 09:50:43.820841886 +0530
 @@ -162,7 +162,7 @@
      .size = sizeof(struct hwdec_opts),
      .defaults = &(const struct hwdec_opts){
          .software_fallback = 3,
 -        .hwdec_api = (char *[]){"no", NULL,},
 +        .hwdec_api = (char *[]){"yes", NULL,},
-         .hwdec_codecs = "h264,vc1,hevc,vp8,vp9,av1,prores,ffv1",
+         .hwdec_codecs = "h264,vc1,hevc,vp8,vp9,av1,prores",
          // Maximum number of surfaces the player wants to buffer. This number
          // might require adjustment depending on whatever the player does;
