@@ -116,6 +116,11 @@ parts:
       - -Dlibmpv=true
       - -Dshaderc=disabled
       - -Dmanpage-build=disabled
+      - -Dopensles=disabled
+      - -Dlibbluray=disabled
+      - -Ddvdnav=disabled
+      - -Dvapoursynth=disabled
+      - -Dbuild-date=false
     build-packages:
       - cmake
       - libarchive-dev
@@ -136,6 +141,7 @@ parts:
       - libopenal-dev
       - libjpeg-turbo8-dev
       - libplacebo-dev
+      - libdisplay-info-dev
     prime:
       - -usr/include
       - -usr/lib/*/libmpv*
@@ -201,6 +207,7 @@ parts:
       - libunibreak5
       - libfftw3-double3
       - libsamplerate0
+      - libdisplay-info1
     prime:
       - usr/lib/*/libXpresent*
       - usr/lib/*/libXss*
@@ -221,3 +228,4 @@ parts:
       - usr/lib/*/libunibreak*
       - usr/lib/*/libfftw3.so*
       - usr/lib/*/libsamplerate*
+      - usr/lib/*/libdisplay-info*
