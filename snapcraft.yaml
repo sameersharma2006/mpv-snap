@@ -45,7 +45,7 @@ apps:
 parts:
   ffmpeg:
     plugin: autotools
-    source: https://ffmpeg.org/releases/ffmpeg-7.1.1.tar.gz
+    source: https://ffmpeg.org/releases/ffmpeg-6.1.2.tar.gz
     autotools-configure-parameters:
       - --prefix=/usr
       - --libdir=/usr/lib/$CRAFT_ARCH_TRIPLET_BUILD_FOR
@@ -68,8 +68,8 @@ parts:
       - --enable-libaom
       - --enable-libfdk-aac
       - --enable-nonfree
-      #- --enable-cuda-nvcc
-      #- --enable-libnpp
+      #- --enable-cuda-nvcc , https://codeberg.org/sameersharma2006/mpv-snap/issues/1
+      #- --enable-libnpp , https://codeberg.org/sameersharma2006/mpv-snap/issues/1
     build-packages:
       - nasm
       - libmp3lame-dev
@@ -83,8 +83,8 @@ parts:
       - libaom-dev
       - libfdk-aac-dev
       - libdav1d-dev
-      #- libffmpeg-nvenc-dev
-      #- nvidia-cuda-toolkit-gcc
+      #- libffmpeg-nvenc-dev , https://codeberg.org/sameersharma2006/mpv-snap/issues/1
+      #- nvidia-cuda-toolkit-gcc , https://codeberg.org/sameersharma2006/mpv-snap/issues/1
     prime:
       - -usr/include
       - -usr/share/ffmpeg/examples
@@ -142,6 +142,8 @@ parts:
       - libjpeg-turbo8-dev
       - libplacebo-dev
       - libdisplay-info-dev
+      - libavcodec-dev #Temporary,LP: #2112266 
+      - libavcodec60  #Temporary,LP: #2112266
     prime:
       - -usr/include
       - -usr/lib/*/libmpv*
