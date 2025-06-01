@@ -113,7 +113,6 @@ parts:
       - -Dalsa=disabled
       - -Djack=disabled
       - -Dsndio=disabled
-      - -Dlibmpv=true
       - -Dshaderc=disabled
       - -Dmanpage-build=disabled
       - -Dopensles=disabled
@@ -142,8 +141,7 @@ parts:
       - libjpeg-turbo8-dev
       - libplacebo-dev
       - libdisplay-info-dev
-      - libavcodec-dev #Temporary,LP: #2112266 
-      - libavcodec60  #Temporary,LP: #2112266
+      - ffmpeg  #Temporary,LP: #2112266
     prime:
       - -usr/include
       - -usr/lib/*/libmpv*
