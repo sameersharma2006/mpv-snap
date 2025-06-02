@@ -30,6 +30,8 @@ apps:
     extensions: [gnome]
     common-id: io.mpv.Mpv
     desktop: usr/share/applications/mpv.desktop
+    environment:
+      DISABLE_WAYLAND: 1 #Temporary fix for https://codeberg.org/sameersharma2006/mpv-snap/issues/5
     plugs:
       - audio-playback
       - home
