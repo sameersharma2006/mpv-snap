@@ -52,7 +52,7 @@ parts:
       craftctl default
       chmod a+x local/launcher.sh
       mkdir -p $CRAFT_PART_INSTALL/bin
-      cp launcher.sh $CRAFT_PART_INSTALL/bin/
+      cp local/launcher.sh $CRAFT_PART_INSTALL/bin/
 
   ffmpeg:
     plugin: autotools
