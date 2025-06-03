@@ -53,6 +53,8 @@ parts:
       chmod a+x local/launcher.sh
       mkdir -p $CRAFT_PART_INSTALL/bin
       cp local/launcher.sh $CRAFT_PART_INSTALL/bin/
+    prime:
+      - bin/launcher.sh
 
   ffmpeg:
     plugin: autotools
