@@ -1,0 +1,8 @@
+  launcher: #Needed for https://bugs.launchpad.net/mpv-snap/+bug/2112352
+    plugin: dump
+    source: .
+    override-prime: |
+      craftctl default
+      chmod a+x local/launcher.sh
+    prime:
+      - local/launcher.sh

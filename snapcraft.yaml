@@ -26,7 +26,7 @@ slots:
 
 apps:
   mpv:
-    command: local/launcher.sh
+    command: usr/bin/mpv
     extensions: [gnome]
     common-id: io.mpv.Mpv
     desktop: usr/share/applications/mpv.desktop
@@ -45,19 +45,9 @@ apps:
       - mpris
 
 parts:
-  launcher: #Needed for https://bugs.launchpad.net/mpv-snap/+bug/2112352
-    plugin: dump
-    source: .
-    override-prime: |
-      craftctl default
-      chmod a+x local/launcher.sh
-    prime:
-      - local/launcher.sh
-
   ffmpeg:
     plugin: autotools
     source: https://ffmpeg.org/releases/ffmpeg-6.1.2.tar.gz
-    after: [launcher]
     autotools-configure-parameters:
       - --prefix=/usr
       - --libdir=/usr/lib/$CRAFT_ARCH_TRIPLET_BUILD_FOR
