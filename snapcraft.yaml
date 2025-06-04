@@ -26,7 +26,7 @@ slots:
 
 apps:
   mpv:
-    command: bin/launcher.sh
+    command: local/launcher.sh
     extensions: [gnome]
     common-id: io.mpv.Mpv
     desktop: usr/share/applications/mpv.desktop
@@ -46,15 +46,13 @@ apps:
 
 parts:
   launcher: #Needed for https://bugs.launchpad.net/mpv-snap/+bug/2112352
-    plugin: nil
+    plugin: dump
     source: .
     override-prime: |
       craftctl default
       chmod a+x local/launcher.sh
-      mkdir -p $CRAFT_PART_INSTALL/bin
-      cp local/launcher.sh $CRAFT_PART_INSTALL/bin/
     prime:
-      - bin/launcher.sh
+      - local/launcher.sh
 
   ffmpeg:
     plugin: autotools
