@@ -46,7 +46,7 @@ apps:
 
 parts:
   launcher: #Needed for https://bugs.launchpad.net/mpv-snap/+bug/2112352
-    plugin: dump
+    plugin: nil
     source: .
     override-prime: |
       craftctl default
