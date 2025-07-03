@@ -30,8 +30,8 @@ apps:
     extensions: [gnome]
     common-id: io.mpv.Mpv
     desktop: usr/share/applications/mpv.desktop
-    environment:
-      DISABLE_WAYLAND: 1 #Temporary fix for https://codeberg.org/sameersharma2006/mpv-snap/issues/5
+    #environment:
+      #DISABLE_WAYLAND: 1 #Temporary fix for https://codeberg.org/sameersharma2006/mpv-snap/issues/5
     plugs:
       - audio-playback
       - home
@@ -170,7 +170,7 @@ parts:
   yt-dlp:
     plugin: python
     after: [mpris]
-    source: https://github.com/yt-dlp/yt-dlp/releases/download/2025.05.22/yt-dlp.tar.gz
+    source: https://github.com/yt-dlp/yt-dlp/releases/download/2025.06.30/yt-dlp.tar.gz
     build-environment:
       - PATH: ${CRAFT_PART_INSTALL}/bin:${PATH}
       - PYTHONPATH: ""
