@@ -41,6 +41,7 @@ apps:
       - removable-media
       - unity7
       - screen-inhibit-control
+      - optical-drive
     slots:
       - mpris
 
@@ -118,8 +119,6 @@ parts:
       - -Dshaderc=disabled
       - -Dmanpage-build=disabled
       - -Dopensles=disabled
-      - -Dlibbluray=disabled
-      - -Ddvdnav=disabled
       - -Dvapoursynth=disabled
       - -Dbuild-date=false
     build-packages:
@@ -143,7 +142,11 @@ parts:
       - libjpeg-turbo8-dev
       - libplacebo-dev
       - libdisplay-info-dev
-      - ffmpeg  #Temporary,LP: #2112266
+      - libdvdnav-dev
+      - libbluray-dev
+      - libcdio-cdda-dev
+      - libcdio-paranoia-dev
+      - ffmpeg  #See, LP: #2112266
     prime:
       - -usr/include
       - -usr/lib/*/libmpv*
@@ -170,7 +173,7 @@ parts:
   yt-dlp:
     plugin: python
     after: [mpris]
-    source: https://github.com/yt-dlp/yt-dlp/releases/download/2025.08.22/yt-dlp.tar.gz
+    source: https://github.com/yt-dlp/yt-dlp/releases/download/2025.09.05/yt-dlp.tar.gz
     build-environment:
       - PATH: ${CRAFT_PART_INSTALL}/bin:${PATH}
       - PYTHONPATH: ""
@@ -210,6 +213,12 @@ parts:
       - libfftw3-double3
       - libsamplerate0
       - libdisplay-info1
+      - libdvdnav4
+      - libdvdread8t64
+      - libbluray2
+      - libcdio-cdda2t64
+      - libcdio19t64
+      - libcdio-paranoia2t64
     prime:
       - usr/lib/*/libXpresent*
       - usr/lib/*/libXss*
@@ -231,3 +240,6 @@ parts:
       - usr/lib/*/libfftw3.so*
       - usr/lib/*/libsamplerate*
       - usr/lib/*/libdisplay-info*
+      - usr/lib/*/libdvd*
+      - usr/lib/*/libbluray*
+      - usr/lib/*/libcdio*
