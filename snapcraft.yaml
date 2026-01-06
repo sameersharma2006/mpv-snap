@@ -96,7 +96,7 @@ parts:
 
   mpv:
     source: https://github.com/mpv-player/mpv.git
-    source-tag: 'v0.40.0'
+    source-tag: 'v0.41.0'
     after: [ffmpeg]
     parse-info: [usr/share/metainfo/mpv.metainfo.xml]
     plugin: meson
