@@ -48,7 +48,7 @@ apps:
 parts:
   ffmpeg:
     plugin: autotools
-    source: https://ffmpeg.org/releases/ffmpeg-6.1.4.tar.gz
+    source: https://ffmpeg.org/releases/ffmpeg-6.1.6.tar.gz
     autotools-configure-parameters:
       - --prefix=/usr
       - --libdir=/usr/lib/$CRAFT_ARCH_TRIPLET_BUILD_FOR
@@ -170,28 +170,28 @@ parts:
     organize:
       snap/mpv/current: .
 
-  #yt-dlp:   (Disabled due to Maintenance Challenge)
-    #plugin: python
-    #after: [mpris]
-    #source: https://github.com/yt-dlp/yt-dlp/releases/download/2025.09.26/yt-dlp.tar.gz
-    #build-environment:
-      #- PATH: ${CRAFT_PART_INSTALL}/bin:${PATH}
-      #- PYTHONPATH: ""
-    #prime:
-      #- -bin/activate*
-      #- -bin/Activate.ps1
-      #- -bin/python*
-      #- -bin/pip*
-      #- -pyvenv.cfg
-      #- -lib/**/setuptools*
-      #- -lib/**/pip*
-      #- -share/doc
-      #- -share/man
-      #- -include
+  yt-dlp:   #(Disabled previously due to Maintenance Challenge, certain formats mayn't be available,see: https://github.com/yt-dlp/yt-dlp/issues/15012)
+    plugin: python
+    after: [mpris]
+    source: https://github.com/yt-dlp/yt-dlp/releases/download/2026.07.04/yt-dlp.tar.gz
+    build-environment:
+      - PATH: ${CRAFT_PART_INSTALL}/bin:${PATH}
+      - PYTHONPATH: ""
+    prime:
+      - -bin/activate*
+      - -bin/Activate.ps1
+      - -bin/python*
+      - -bin/pip*
+      - -pyvenv.cfg
+      - -lib/**/setuptools*
+      - -lib/**/pip*
+      - -share/doc
+      - -share/man
+      - -include
 
   deps:
     plugin: nil
-    after: [mpris]
+    after: [yt-dlp]
     stage-packages:
       - libxpresent1
       - libxss1
