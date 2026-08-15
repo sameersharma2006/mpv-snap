@@ -60,6 +60,12 @@ parts:
       - --disable-ffplay
       - --disable-devices
       - --enable-gnutls
+      - --enable-avcodec
+      - --enable-avformat
+      - --enable-avfilter
+      - --enable-swscale
+      - --enable-swresample
+      - --enable-avdevice
       - --enable-libmp3lame
       - --enable-libvorbis
       - --enable-libdav1d
@@ -71,6 +77,12 @@ parts:
       - --enable-libaom
       - --enable-libfdk-aac
       - --enable-nonfree
+      - --enable-avdevice
+      - --disable-indevs     # Disables input capture hardware (Webcams, etc.)
+      - --disable-outdevs    # Disables extra desktop display capture hardware
+      - --enable-vaapi
+      - --enable-vulkan
+      - --enable-v4l2-m2m
       #- --enable-cuda-nvcc , https://codeberg.org/sameersharma2006/mpv-snap/issues/1
       #- --enable-libnpp , https://codeberg.org/sameersharma2006/mpv-snap/issues/1
     build-packages:
@@ -146,7 +158,9 @@ parts:
       - libbluray-dev
       - libcdio-cdda-dev
       - libcdio-paranoia-dev
-      - ffmpeg  #See, LP: #2112266
+      #- ffmpeg
+      #- libavfilter-dev
+      #See, LP: #2112266 for as to why ffmpeg & libavfilter-dev are being added
     prime:
       - -usr/include
       - -usr/lib/*/libmpv*
